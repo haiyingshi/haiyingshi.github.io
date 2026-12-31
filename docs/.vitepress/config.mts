@@ -38,6 +38,7 @@ export default defineConfig({
           text: '文章目录',
           items: [
             { text: '全部文章', link: '/posts/' },
+            { text: 'Vue 3 响应式性能优化清单：从 shallowRef 到 computed 缓存的实战边界', link: '/posts/2026-12-31-vue3-reactivity-performance' },
             { text: '用 VitePress + GitHub Actions + 腾讯云搭建个人技术体系', link: '/posts/2026-12-31-blog-architecture' },
             { text: '把 4核4G 腾讯云 Hermes Agent 改造成个人 AI 运维中枢', link: '/posts/2026-12-31-hermes-agent-ops' }
           ]
