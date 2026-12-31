@@ -38,6 +38,7 @@ export default defineConfig({
           text: '文章目录',
           items: [
             { text: '全部文章', link: '/posts/' },
+            { text: 'AI 前端应用提效实战：把需求拆解、组件生成、联调与 Review 串成闭环', link: '/posts/2026-12-31-ai-frontend-efficiency' },
             { text: 'AI 应用前端实战：从 SSE 流式渲染到 Tool Calling 状态机的工程拆解', link: '/posts/2026-12-31-ai-streaming-tool-calling-ui' },
             { text: 'Vue 3 响应式性能优化清单：从 shallowRef 到 computed 缓存的实战边界', link: '/posts/2026-12-31-vue3-reactivity-performance' },
             { text: '用 VitePress + GitHub Actions + 腾讯云搭建个人技术体系', link: '/posts/2026-12-31-blog-architecture' },
