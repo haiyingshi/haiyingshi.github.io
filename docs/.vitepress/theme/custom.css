@@ -1,4 +1,7 @@
 :root {
+  --vp-layout-max-width: 1680px;
+  --vp-sidebar-width: 264px;
+
   --vp-c-brand-1: #2563eb;
   --vp-c-brand-2: #1d4ed8;
   --vp-c-brand-3: #1e40af;
@@ -243,7 +246,7 @@ html {
 .hai-section {
   position: relative;
   z-index: 1;
-  max-width: 1120px;
+  max-width: 1220px;
   margin: 0 auto;
   padding: 2.75rem 24px 5rem;
 }
@@ -260,9 +263,35 @@ html {
   }
 }
 
+/* ===== Wide-Screen Reading Layout ===== */
+@media (min-width: 1280px) {
+  .VPDoc .content {
+    min-width: 0 !important;
+    padding: 0 28px 120px !important;
+  }
+
+  .VPDoc.has-aside .content-container {
+    max-width: 920px !important;
+  }
+
+  .VPDoc .aside {
+    max-width: 248px !important;
+    padding-left: 24px !important;
+  }
+}
+
 /* ===== Editorial Article Reading Typography ===== */
 .vp-doc {
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.vp-doc img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  margin: 1.5rem 0;
+  box-shadow: var(--hai-card-shadow);
 }
 
 .vp-doc h1 {
