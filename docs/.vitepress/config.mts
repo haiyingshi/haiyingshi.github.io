@@ -40,7 +40,7 @@ export default defineConfig({
           text: '文章目录',
           items: [
             { text: '全部文章', link: '/posts/' },
-            { text: 'GitHub 高星实用 AI 开源精选：Codex、DeepSeek、Agent 开发与系统学习路线', link: '/posts/2026-12-31-github-high-star-ai-dev-learning-guide' },
+            { text: '从 Codex、DeepSeek 到个人 AI 开发体系：终端 Agent、Skills 与本地推理实战指南', link: '/posts/2026-12-31-ai-coding-agent-dev-workflow-practice' },
             { text: 'AI 前端应用提效实战：把需求拆解、组件生成、联调与 Review 串成闭环', link: '/posts/2026-12-31-ai-frontend-efficiency' },
             { text: 'AI 应用前端实战：从 SSE 流式渲染到 Tool Calling 状态机的工程拆解', link: '/posts/2026-12-31-ai-streaming-tool-calling-ui' },
             { text: 'Vue 3 响应式性能优化清单：从 shallowRef 到 computed 缓存的实战边界', link: '/posts/2026-12-31-vue3-reactivity-performance' },
