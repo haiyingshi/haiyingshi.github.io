@@ -31,6 +31,22 @@ const projects: ProjectCard[] = [
     secondaryLink: { text: '架构复盘', href: '/posts/2026-12-31-blog-architecture' }
   },
   {
+    name: 'prompt-craft',
+    category: 'live',
+    accent: 'violet',
+    icon: 'sparkles',
+    status: '已上线 · 开源',
+    statusType: 'live',
+    summary: '基于 Vue 3 + TypeScript 自研的纯前端提示词优化与 A/B 并发评测工作台，零后端依赖，兼容任意 OpenAI 协议模型服务。',
+    highlights: [
+      '零依赖 SSE 流式分包解析、LCS 行级 Diff 对比与 {{var}} 动态模板',
+      '同模型并发 A/B 对照验证、多轮迭代微调与 GitHub Pages 自动部署'
+    ],
+    stack: ['Vue 3', 'TypeScript', 'Vite', 'SSE', 'Vitest'],
+    primaryLink: { text: '在线体验', href: 'https://haiyingshi.github.io/prompt-craft/', external: true },
+    secondaryLink: { text: '仓库源码', href: 'https://github.com/haiyingshi/prompt-craft', external: true }
+  },
+  {
     name: 'haiyingshi (Profile Hub)',
     category: 'live',
     accent: 'cyan',
@@ -138,6 +154,9 @@ const labProjects = projects.filter((p) => p.category === 'lab')
                   <rect x="3" y="4" width="18" height="16" rx="3" />
                   <circle cx="9" cy="10" r="2" />
                   <path d="M15 9h3M15 13h3M7 16c1.2-1.5 3.8-1.5 5 0" />
+                </svg>
+                <svg v-else-if="item.icon === 'sparkles'" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z" />
                 </svg>
                 <svg v-else viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />

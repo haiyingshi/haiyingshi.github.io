@@ -1,58 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 310" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" fill="none">
   <defs>
-    <linearGradient id="bgEval" x1="0" y1="0" x2="960" y2="310" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0B1120"/>
-      <stop offset="100%" stop-color="#111827"/>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1120" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1220" />
+      <stop offset="100%" stop-color="#131F38" />
     </linearGradient>
-    <marker id="arrE" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 1L10 5L0 9Z" fill="#60A5FA"/>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399" />
     </marker>
   </defs>
 
-  <rect width="960" height="310" rx="18" fill="url(#bgEval)" stroke="#1E293B" stroke-width="1.5"/>
-  <text x="36" y="40" font-family="ui-sans-serif, 'PingFang SC', sans-serif" font-size="18" font-weight="700" fill="#F8FAFC">控制变量法评测闭环：从粗糙草稿到稳定可用的生产模板</text>
-  <text x="36" y="61" font-family="ui-monospace, monospace" font-size="11.5" fill="#94A3B8">Draft Prompt → Parameterized Template → Fixed Test Cases A/B Run → Versioned MCP Reuse</text>
+  <rect width="1120" height="420" rx="20" fill="url(#bg2)" />
+  <rect x="1" y="1" width="1118" height="418" rx="19" stroke="#1E293B" stroke-width="2" />
 
-  <g transform="translate(36, 92)">
-    <rect width="196" height="174" rx="14" fill="#131F38" stroke="#475569" stroke-width="1.3"/>
-    <text x="16" y="32" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">1. 原始意图</text>
-    <text x="16" y="58" font-family="ui-sans-serif, sans-serif" font-size="11.5" fill="#CBD5E1">“把这份接口文档转成</text>
-    <text x="16" y="76" font-family="ui-sans-serif, sans-serif" font-size="11.5" fill="#CBD5E1">TypeScript 类型”</text>
-    <rect x="16" y="102" width="164" height="54" rx="8" fill="#0B1324"/>
-    <text x="24" y="122" font-family="ui-sans-serif, sans-serif" font-size="10.8" fill="#F87171">缺少：可选字段处理、</text>
-    <text x="24" y="140" font-family="ui-sans-serif, sans-serif" font-size="10.8" fill="#F87171">枚举约定与注释规范</text>
-  </g>
-  <line x1="232" y1="179" x2="262" y2="179" stroke="#60A5FA" stroke-width="2" marker-end="url(#arrE)"/>
+  <text x="44" y="52" fill="#F8FAFC" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700">PromptCraft 提示词迭代与 A/B 控制变量闭环</text>
+  <text x="44" y="78" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="13">Draft → Meta-Prompt Rewrite → LCS Diff Audit → Parallel A/B Eval → Version Snapshot</text>
 
-  <g transform="translate(266, 92)">
-    <rect width="196" height="174" rx="14" fill="#131F38" stroke="#6366F1" stroke-width="1.4"/>
-    <text x="16" y="32" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="700" fill="#A5B4FC">2. 抽取变量模板</text>
-    <text x="16" y="58" font-family="ui-sans-serif, sans-serif" font-size="11.5" fill="#CBD5E1">固化 Role / Constraints</text>
-    <text x="16" y="76" font-family="ui-sans-serif, sans-serif" font-size="11.5" fill="#CBD5E1">/ Output Schema</text>
-    <rect x="16" y="102" width="164" height="54" rx="8" fill="#0B1324"/>
-    <text x="24" y="122" font-family="ui-monospace, monospace" font-size="10.5" fill="#A5B4FC">{{api_doc}}</text>
-    <text x="24" y="140" font-family="ui-monospace, monospace" font-size="10.5" fill="#A5B4FC">{{naming_style}}</text>
-  </g>
-  <line x1="462" y1="179" x2="492" y2="179" stroke="#60A5FA" stroke-width="2" marker-end="url(#arrE)"/>
+  <!-- Step 1 -->
+  <rect x="44" y="122" width="196" height="172" rx="14" fill="#0F172A" stroke="#2563EB" stroke-width="1.6" />
+  <text x="62" y="152" fill="#60A5FA" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700">STEP 01</text>
+  <text x="62" y="178" fill="#F8FAFC" font-family="Segoe UI, PingFang SC, sans-serif" font-size="16" font-weight="700">输入草稿与变量</text>
+  <text x="62" y="206" fill="#CBD5E1" font-family="Segoe UI, PingFang SC, sans-serif" font-size="12.5">自动解析 {{var}} 占位符</text>
+  <text x="62" y="228" fill="#CBD5E1" font-family="Segoe UI, PingFang SC, sans-serif" font-size="12.5">选择场景 Meta-Prompt</text>
+  <text x="62" y="250" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5">extractVariables()</text>
 
-  <g transform="translate(496, 92)">
-    <rect width="196" height="174" rx="14" fill="#131F38" stroke="#06B6D4" stroke-width="1.4"/>
-    <text x="16" y="32" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="700" fill="#22D3EE">3. 固定用例对照</text>
-    <text x="16" y="58" font-family="ui-sans-serif, sans-serif" font-size="11.5" fill="#CBD5E1">用 3 份真实边界文档</text>
-    <text x="16" y="76" font-family="ui-sans-serif, sans-serif" font-size="11.5" fill="#CBD5E1">并排验证优化前后差异</text>
-    <rect x="16" y="102" width="164" height="54" rx="8" fill="#0B1324"/>
-    <text x="24" y="122" font-family="ui-sans-serif, sans-serif" font-size="10.8" fill="#38BDF8">核验：嵌套类型准确率</text>
-    <text x="24" y="140" font-family="ui-sans-serif, sans-serif" font-size="10.8" fill="#38BDF8">零 any · 零多余废话</text>
-  </g>
-  <line x1="692" y1="179" x2="722" y2="179" stroke="#60A5FA" stroke-width="2" marker-end="url(#arrE)"/>
+  <!-- Step 2 -->
+  <rect x="278" y="122" width="210" height="172" rx="14" fill="#0F172A" stroke="#06B6D4" stroke-width="1.6" />
+  <text x="296" y="152" fill="#22D3EE" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700">STEP 02</text>
+  <text x="296" y="178" fill="#F8FAFC" font-family="Segoe UI, PingFang SC, sans-serif" font-size="16" font-weight="700">SSE 流式结构化改写</text>
+  <text x="296" y="206" fill="#CBD5E1" font-family="Segoe UI, PingFang SC, sans-serif" font-size="12.5">补齐角色 / 边界 / 输出格式</text>
+  <text x="296" y="228" fill="#CBD5E1" font-family="Segoe UI, PingFang SC, sans-serif" font-size="12.5">保留原有 {{var}} 占位符</text>
+  <text x="296" y="250" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5">streamChatCompletion()</text>
 
-  <g transform="translate(726, 92)">
-    <rect width="198" height="174" rx="14" fill="#131F38" stroke="#10B981" stroke-width="1.4"/>
-    <text x="16" y="32" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="700" fill="#6EE7B7">4. 版本归档与调用</text>
-    <text x="16" y="58" font-family="ui-sans-serif, sans-serif" font-size="11.5" fill="#CBD5E1">冻结版本号入库，通过</text>
-    <text x="16" y="76" font-family="ui-sans-serif, sans-serif" font-size="11.5" fill="#CBD5E1">MCP 供多客户端复用</text>
-    <rect x="16" y="102" width="166" height="54" rx="8" fill="#0B1324"/>
-    <text x="24" y="122" font-family="ui-monospace, monospace" font-size="10.5" fill="#34D399">v1.2 · Stable</text>
-    <text x="24" y="140" font-family="ui-monospace, monospace" font-size="10.5" fill="#34D399">Cherry / Codex / IDE</text>
-  </g>
+  <!-- Step 3 -->
+  <rect x="526" y="122" width="210" height="172" rx="14" fill="#0F172A" stroke="#8B5CF6" stroke-width="1.6" />
+  <text x="544" y="152" fill="#A78BFA" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700">STEP 03</text>
+  <text x="544" y="178" fill="#F8FAFC" font-family="Segoe UI, PingFang SC, sans-serif" font-size="16" font-weight="700">LCS Diff 审校与微调</text>
+  <text x="544" y="206" fill="#CBD5E1" font-family="Segoe UI, PingFang SC, sans-serif" font-size="12.5">红绿行级高亮核对改动</text>
+  <text x="544" y="228" fill="#CBD5E1" font-family="Segoe UI, PingFang SC, sans-serif" font-size="12.5">按反馈多轮增量迭代 v2/v3</text>
+  <text x="544" y="250" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5">computeLineDiff()</text>
+
+  <!-- Step 4 -->
+  <rect x="774" y="122" width="302" height="172" rx="14" fill="#0F172A" stroke="#10B981" stroke-width="1.6" />
+  <text x="792" y="152" fill="#34D399" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700">STEP 04</text>
+  <text x="792" y="178" fill="#F8FAFC" font-family="Segoe UI, PingFang SC, sans-serif" font-size="16" font-weight="700">同模型并发 A/B 验收</text>
+  <text x="792" y="206" fill="#CBD5E1" font-family="Segoe UI, PingFang SC, sans-serif" font-size="12.5">固定 Model + Temperature + 测试样例</text>
+  <text x="792" y="228" fill="#CBD5E1" font-family="Segoe UI, PingFang SC, sans-serif" font-size="12.5">Promise.all 并行拉取 A/B 两组流</text>
+  <text x="792" y="250" fill="#6EE7B7" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5">对比耗时(ms)、字数与格式遵循度</text>
+
+  <!-- Forward arrows -->
+  <line x1="240" y1="208" x2="274" y2="208" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arr2)" />
+  <line x1="488" y1="208" x2="522" y2="208" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arr2)" />
+  <line x1="736" y1="208" x2="770" y2="208" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arr2)" />
+
+  <!-- Feedback loop bar -->
+  <path d="M 925 294 L 925 352 L 631 352 L 631 299" stroke="#34D399" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrGreen)" />
+  <rect x="665" y="334" width="228" height="32" rx="8" fill="#064E3B" stroke="#10B981" />
+  <text x="682" y="355" fill="#A7F3D0" font-family="Segoe UI, PingFang SC, sans-serif" font-size="12.5" font-weight="600">未达预期？输入反馈继续微调</text>
+
+  <!-- Bottom left summary pill -->
+  <rect x="44" y="330" width="548" height="44" rx="10" fill="#172554" fill-opacity="0.65" stroke="#1D4ED8" />
+  <text x="62" y="357" fill="#BFDBFE" font-family="Segoe UI, PingFang SC, sans-serif" font-size="13">每次优化自动写入 localStorage 版本快照（保留最近 30 版），随时一键回滚复测</text>
 </svg>

@@ -1,64 +1,90 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" fill="none">
   <defs>
-    <linearGradient id="bgPO" x1="0" y1="0" x2="960" y2="420" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0B1120"/>
-      <stop offset="100%" stop-color="#0F172A"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1120" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1220" />
+      <stop offset="100%" stop-color="#111C33" />
     </linearGradient>
-    <marker id="arrPO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 1L10 5L0 9Z" fill="#818CF8"/>
-    </marker>
-    <marker id="arrPOG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 1L10 5L0 9Z" fill="#34D399"/>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60A5FA" />
     </marker>
   </defs>
 
-  <rect width="960" height="420" rx="18" fill="url(#bgPO)" stroke="#1E293B" stroke-width="1.5"/>
-  <text x="36" y="42" font-family="ui-sans-serif, 'PingFang SC', sans-serif" font-size="19" font-weight="700" fill="#F8FAFC">Prompt Optimizer 全链路架构：多端接入、评测引擎与 MCP 资产复用</text>
-  <text x="36" y="64" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#94A3B8">Multi-Surface UI / Self-Hosted Docker · Variable Template Engine · Arena A/B Eval · MCP Server</text>
+  <rect width="1120" height="520" rx="20" fill="url(#bg)" />
+  <rect x="1" y="1" width="1118" height="518" rx="19" stroke="#1E293B" stroke-width="2" />
 
-  <!-- Top Row: 4 Deployment Surfaces -->
-  <g transform="translate(36, 86)">
-    <rect width="208" height="62" rx="11" fill="#131F38" stroke="#3B82F6" stroke-width="1.2"/>
-    <text x="16" y="26" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="700" fill="#93C5FD">桌面客户端</text>
-    <text x="16" y="46" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#94A3B8">本地存储 · 零跨域直连 API</text>
+  <text x="44" y="54" fill="#F8FAFC" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700">PromptCraft 纯前端架构：零后端、SSE 流式编排与并发评测</text>
+  <text x="44" y="80" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="13">Vue 3 + TypeScript + Vite · LocalStorage 密钥隔离 · LCS Diff · A/B Streaming</text>
 
-    <rect x="226" width="208" height="62" rx="11" fill="#131F38" stroke="#6366F1" stroke-width="1.2"/>
-    <text x="242" y="26" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="700" fill="#A5B4FC">Docker 自托管 Web</text>
-    <text x="242" y="46" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#94A3B8">密码鉴权 · 团队跨设备共享</text>
+  <!-- Left column: UI Layer -->
+  <rect x="44" y="114" width="290" height="360" rx="16" fill="#0F172A" stroke="#1E3A5F" stroke-width="1.5" />
+  <text x="66" y="146" fill="#38BDF8" font-family="Segoe UI, PingFang SC, sans-serif" font-size="15" font-weight="700">交互工作台层（Vue 3 UI）</text>
 
-    <rect x="452" width="208" height="62" rx="11" fill="#131F38" stroke="#06B6D4" stroke-width="1.2"/>
-    <text x="468" y="26" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="700" fill="#22D3EE">Chrome 浏览器扩展</text>
-    <text x="468" y="46" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#94A3B8">网页内随时润色与调用模板</text>
+  <rect x="64" y="166" width="250" height="62" rx="10" fill="#172554" stroke="#2563EB" stroke-opacity="0.55" />
+  <text x="80" y="191" fill="#F8FAFC" font-family="Segoe UI, PingFang SC, sans-serif" font-size="14" font-weight="600">原始 Prompt &amp; 策略模板</text>
+  <text x="80" y="213" fill="#93C5FD" font-family="JetBrains Mono, Consolas, monospace" font-size="12">5 套内置 Meta-Prompt + 变量表单</text>
 
-    <rect x="678" width="210" height="62" rx="11" fill="#131F38" stroke="#10B981" stroke-width="1.2"/>
-    <text x="694" y="26" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#6EE7B7">MCP Server (stdio)</text>
-    <text x="694" y="46" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#94A3B8">供 Codex / Cursor / Cherry 调用</text>
-  </g>
+  <rect x="64" y="242" width="250" height="62" rx="10" fill="#132A2E" stroke="#06B6D4" stroke-opacity="0.55" />
+  <text x="80" y="267" fill="#F8FAFC" font-family="Segoe UI, PingFang SC, sans-serif" font-size="14" font-weight="600">结果 / LCS Diff / 多轮微调</text>
+  <text x="80" y="289" fill="#67E8F9" font-family="JetBrains Mono, Consolas, monospace" font-size="12">DiffViewer.vue · v1→vN 历史留痕</text>
 
-  <line x1="480" y1="148" x2="480" y2="178" stroke="#818CF8" stroke-width="2" marker-end="url(#arrPO)"/>
+  <rect x="64" y="318" width="250" height="62" rx="10" fill="#1E1B4B" stroke="#6366F1" stroke-opacity="0.55" />
+  <text x="80" y="343" fill="#F8FAFC" font-family="Segoe UI, PingFang SC, sans-serif" font-size="14" font-weight="600">A/B 并发对照评测区</text>
+  <text x="80" y="365" fill="#A5B4FC" font-family="JetBrains Mono, Consolas, monospace" font-size="12">ABPlayground.vue · 耗时/字数对比</text>
 
-  <!-- Core Engine -->
-  <rect x="36" y="182" width="888" height="122" rx="14" fill="#111C33" stroke="#4F46E5" stroke-width="1.4"/>
-  <text x="56" y="210" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="700" fill="#C7D2FE">核心引擎 · 提示词优化、变量管理与多模型竞技场</text>
+  <rect x="64" y="394" width="250" height="62" rx="10" fill="#0F291E" stroke="#10B981" stroke-opacity="0.55" />
+  <text x="80" y="419" fill="#F8FAFC" font-family="Segoe UI, PingFang SC, sans-serif" font-size="14" font-weight="600">多连接管理弹窗</text>
+  <text x="80" y="441" fill="#6EE7B7" font-family="JetBrains Mono, Consolas, monospace" font-size="12">ProviderModal · /v1/models 拉取</text>
 
-  <g transform="translate(56, 224)">
-    <rect width="268" height="62" rx="10" fill="#0B1324" stroke="#6366F1" stroke-opacity="0.6"/>
-    <text x="14" y="24" font-family="ui-sans-serif, sans-serif" font-size="12.5" font-weight="700" fill="#A5B4FC">结构化改写引擎</text>
-    <text x="14" y="44" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#94A3B8">System / User / 变量 {{var}} 迭代优化</text>
+  <!-- Middle column: Core Engine -->
+  <rect x="396" y="114" width="330" height="360" rx="16" fill="#0F172A" stroke="#1E3A5F" stroke-width="1.5" />
+  <text x="418" y="146" fill="#60A5FA" font-family="Segoe UI, PingFang SC, sans-serif" font-size="15" font-weight="700">核心引擎层（Composables &amp; Utils）</text>
 
-    <rect x="290" width="268" height="62" rx="10" fill="#0B1324" stroke="#06B6D4" stroke-opacity="0.6"/>
-    <text x="304" y="24" font-family="ui-sans-serif, sans-serif" font-size="12.5" font-weight="700" fill="#22D3EE">多模型竞技场（Arena）</text>
-    <text x="304" y="44" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#94A3B8">同题并发对比输出结构、耗时与稳定性</text>
+  <rect x="416" y="166" width="290" height="72" rx="10" fill="#1E293B" stroke="#334155" />
+  <text x="432" y="191" fill="#F8FAFC" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="700">usePromptWorkbench.ts</text>
+  <text x="432" y="213" fill="#CBD5E1" font-family="Segoe UI, PingFang SC, sans-serif" font-size="12">统一状态机：优化流 / 迭代微调 / 并发 A/B</text>
+  <text x="432" y="230" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="11">AbortController 中断 + localStorage 持久化</text>
 
-    <rect x="580" width="268" height="62" rx="10" fill="#0B1324" stroke="#10B981" stroke-opacity="0.6"/>
-    <text x="594" y="24" font-family="ui-sans-serif, sans-serif" font-size="12.5" font-weight="700" fill="#34D399">资产库与版本历史</text>
-    <text x="594" y="44" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#94A3B8">收藏归档 · 导入导出 · 多轮工具调用测试</text>
-  </g>
+  <rect x="416" y="252" width="290" height="66" rx="10" fill="#1E293B" stroke="#334155" />
+  <text x="432" y="276" fill="#38BDF8" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="700">utils/sse.ts</text>
+  <text x="432" y="298" fill="#CBD5E1" font-family="Segoe UI, PingFang SC, sans-serif" font-size="12">跨 TCP 分包缓冲 · reasoning_content 分离</text>
 
-  <line x1="480" y1="304" x2="480" y2="334" stroke="#34D399" stroke-width="2" marker-end="url(#arrPOG)"/>
+  <rect x="416" y="330" width="138" height="62" rx="10" fill="#1E293B" stroke="#334155" />
+  <text x="428" y="354" fill="#34D399" font-family="JetBrains Mono, Consolas, monospace" font-size="12.5" font-weight="700">utils/diff.ts</text>
+  <text x="428" y="376" fill="#CBD5E1" font-family="Segoe UI, PingFang SC, sans-serif" font-size="11.5">零依赖 LCS 算法</text>
 
-  <!-- Bottom Providers -->
-  <rect x="36" y="338" width="888" height="54" rx="12" fill="#0E1B2A" stroke="#065F46"/>
-  <text x="56" y="370" font-family="ui-sans-serif, sans-serif" font-size="12.5" font-weight="700" fill="#6EE7B7">模型服务层：</text>
-  <text x="148" y="370" font-family="ui-monospace, monospace" font-size="12" fill="#CBD5E1">DeepSeek API  ·  OpenAI / Claude / Gemini  ·  Ollama 本地模型 (127.0.0.1:11434/v1)  ·  自定义中转</text>
+  <rect x="568" y="330" width="138" height="62" rx="10" fill="#1E293B" stroke="#334155" />
+  <text x="580" y="354" fill="#FBBF24" font-family="JetBrains Mono, Consolas, monospace" font-size="12.5" font-weight="700">variables.ts</text>
+  <text x="580" y="376" fill="#CBD5E1" font-family="Segoe UI, PingFang SC, sans-serif" font-size="11.5">{{var}} 提取渲染</text>
+
+  <rect x="416" y="404" width="290" height="52" rx="10" fill="#0B192C" stroke="#2563EB" stroke-dasharray="4 4" />
+  <text x="432" y="427" fill="#93C5FD" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700">tests/core.test.ts (Vitest)</text>
+  <text x="432" y="445" fill="#94A3B8" font-family="Segoe UI, PingFang SC, sans-serif" font-size="11.5">覆盖 SSE 分包、LCS Diff 与模板渲染单测</text>
+
+  <!-- Right column: Model Gateways & Deploy -->
+  <rect x="788" y="114" width="288" height="360" rx="16" fill="#0F172A" stroke="#1E3A5F" stroke-width="1.5" />
+  <text x="810" y="146" fill="#34D399" font-family="Segoe UI, PingFang SC, sans-serif" font-size="15" font-weight="700">直连任意 OpenAI 兼容后端</text>
+
+  <rect x="808" y="168" width="248" height="64" rx="10" fill="#1E293B" stroke="#334155" />
+  <text x="824" y="193" fill="#F8FAFC" font-family="Segoe UI, PingFang SC, sans-serif" font-size="13.5" font-weight="600">企业内网 API 网关</text>
+  <text x="824" y="215" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5">AxonHub / One API / LiteLLM</text>
+
+  <rect x="808" y="246" width="248" height="64" rx="10" fill="#1E293B" stroke="#334155" />
+  <text x="824" y="271" fill="#F8FAFC" font-family="Segoe UI, PingFang SC, sans-serif" font-size="13.5" font-weight="600">主流云端模型平台</text>
+  <text x="824" y="293" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5">DeepSeek / 智谱 GLM / OpenAI</text>
+
+  <rect x="808" y="324" width="248" height="64" rx="10" fill="#1E293B" stroke="#334155" />
+  <text x="824" y="349" fill="#F8FAFC" font-family="Segoe UI, PingFang SC, sans-serif" font-size="13.5" font-weight="600">本机离线推理引擎</text>
+  <text x="824" y="371" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5">llama.cpp / Ollama / vLLM</text>
+
+  <rect x="808" y="402" width="248" height="54" rx="10" fill="url(#accent)" fill-opacity="0.18" stroke="#38BDF8" />
+  <text x="824" y="425" fill="#E0F2FE" font-family="Segoe UI, PingFang SC, sans-serif" font-size="13" font-weight="700">GitHub Pages + Docker 双部署</text>
+  <text x="824" y="444" fill="#BAE6FD" font-family="JetBrains Mono, Consolas, monospace" font-size="11">haiyingshi.github.io/prompt-craft</text>
+
+  <!-- Arrows -->
+  <line x1="334" y1="290" x2="392" y2="290" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arrow)" />
+  <line x1="726" y1="285" x2="784" y2="285" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arrow)" />
 </svg>
