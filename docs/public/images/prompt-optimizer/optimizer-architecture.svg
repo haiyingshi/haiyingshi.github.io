@@ -69,8 +69,8 @@
   <text x="810" y="146" fill="#34D399" font-family="Segoe UI, PingFang SC, sans-serif" font-size="15" font-weight="700">直连任意 OpenAI 兼容后端</text>
 
   <rect x="808" y="168" width="248" height="64" rx="10" fill="#1E293B" stroke="#334155" />
-  <text x="824" y="193" fill="#F8FAFC" font-family="Segoe UI, PingFang SC, sans-serif" font-size="13.5" font-weight="600">企业内网 API 网关</text>
-  <text x="824" y="215" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5">AxonHub / One API / LiteLLM</text>
+  <text x="824" y="193" fill="#F8FAFC" font-family="Segoe UI, PingFang SC, sans-serif" font-size="13.5" font-weight="600">自建聚合 API 网关</text>
+  <text x="824" y="215" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5">One API / New API / LiteLLM</text>
 
   <rect x="808" y="246" width="248" height="64" rx="10" fill="#1E293B" stroke="#334155" />
   <text x="824" y="271" fill="#F8FAFC" font-family="Segoe UI, PingFang SC, sans-serif" font-size="13.5" font-weight="600">主流云端模型平台</text>

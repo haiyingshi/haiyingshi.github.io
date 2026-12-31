@@ -278,7 +278,7 @@ docker run -d -p 127.0.0.1:8081:80 --name prompt-craft prompt-craft
 ### 2. 接入任意 OpenAI 兼容模型（内网网关 / 云端 / 本地）
 
 打开右上角「模型连接」弹窗，新建连接并按以下参数填写即可：
-- **企业内网网关（AxonHub / One API / New API 等）**：Base URL 填 `http://<网关地址>/v1`，填入个人 API Key，点击「**↻ 拉取 /v1/models**」即可列出全部可用模型并测试延迟。
+- **自建聚合网关（One API / New API / LiteLLM 等）**：Base URL 填 `http://<网关地址>/v1`，填入个人 API Key，点击「**↻ 拉取 /v1/models**」即可列出全部可用模型并测试延迟。
 - **DeepSeek / 智谱 / OpenAI**：点击弹窗顶部的快捷预设按钮自动填充 Base URL，填入 Key 并测速。
 - **本地模型（llama.cpp / Ollama）**：Base URL 填 `http://127.0.0.1:11434/v1`，API Key 留空或填 `local`。
 
