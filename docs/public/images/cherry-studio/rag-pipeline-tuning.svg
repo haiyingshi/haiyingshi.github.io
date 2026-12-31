@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" fill="none">
+  <defs>
+    <linearGradient id="bgRAG" x1="0" y1="0" x2="960" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#22D3EE"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="320" rx="18" fill="url(#bgRAG)" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="36" y="40" font-family="ui-sans-serif, 'PingFang SC', sans-serif" font-size="18" font-weight="700" fill="#F8FAFC">本地 RAG 知识库检索质量调优管道</text>
+  <text x="36" y="61" font-family="ui-monospace, monospace" font-size="11.5" fill="#94A3B8">Document Clean → Semantic Chunking (500~800) → Local Embedding (bge-m3) → Top-K + Rerank → Grounded Answer</text>
+
+  <!-- Step 1 -->
+  <g transform="translate(36, 94)">
+    <rect width="160" height="176" rx="13" fill="#131F38" stroke="#3B82F6" stroke-width="1.3"/>
+    <text x="14" y="30" font-family="ui-sans-serif, sans-serif" font-size="13.5" font-weight="700" fill="#93C5FD">1. 文档预清洗</text>
+    <text x="14" y="56" font-family="ui-sans-serif, sans-serif" font-size="11.2" fill="#CBD5E1">优先 Markdown</text>
+    <text x="14" y="76" font-family="ui-sans-serif, sans-serif" font-size="11.2" fill="#CBD5E1">剥离页眉/目录噪声</text>
+    <text x="14" y="96" font-family="ui-sans-serif, sans-serif" font-size="11.2" fill="#CBD5E1">按领域拆独立库</text>
+    <rect x="12" y="122" width="136" height="38" rx="7" fill="#0B1324"/>
+    <text x="20" y="145" font-family="ui-monospace, monospace" font-size="10.5" fill="#60A5FA">干净输入 = 高上限</text>
+  </g>
+  <line x1="196" y1="182" x2="220" y2="182" stroke="#22D3EE" stroke-width="1.8" marker-end="url(#arrR)"/>
+
+  <!-- Step 2 -->
+  <g transform="translate(224, 94)">
+    <rect width="160" height="176" rx="13" fill="#131F38" stroke="#6366F1" stroke-width="1.3"/>
+    <text x="14" y="30" font-family="ui-sans-serif, sans-serif" font-size="13.5" font-weight="700" fill="#A5B4FC">2. 切片参数</text>
+    <text x="14" y="56" font-family="ui-sans-serif, sans-serif" font-size="11.2" fill="#CBD5E1">中文技术文档推荐：</text>
+    <text x="14" y="78" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">chunk: 600 字符</text>
+    <text x="14" y="98" font-family="ui-monospace, monospace" font-size="11" fill="#E2E8F0">overlap: 100 字符</text>
+    <rect x="12" y="122" width="136" height="38" rx="7" fill="#0B1324"/>
+    <text x="20" y="145" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#A5B4FC">保住完整代码语义</text>
+  </g>
+  <line x1="384" y1="182" x2="408" y2="182" stroke="#22D3EE" stroke-width="1.8" marker-end="url(#arrR)"/>
+
+  <!-- Step 3 -->
+  <g transform="translate(412, 94)">
+    <rect width="160" height="176" rx="13" fill="#131F38" stroke="#06B6D4" stroke-width="1.3"/>
+    <text x="14" y="30" font-family="ui-sans-serif, sans-serif" font-size="13.5" font-weight="700" fill="#22D3EE">3. 本地向量化</text>
+    <text x="14" y="56" font-family="ui-monospace, monospace" font-size="11.5" fill="#E2E8F0">ollama pull bge-m3</text>
+    <text x="14" y="78" font-family="ui-sans-serif, sans-serif" font-size="11.2" fill="#CBD5E1">中英代码混合检索强</text>
+    <text x="14" y="98" font-family="ui-sans-serif, sans-serif" font-size="11.2" fill="#CBD5E1">完全离线零成本</text>
+    <rect x="12" y="122" width="136" height="38" rx="7" fill="#0B1324"/>
+    <text x="20" y="145" font-family="ui-monospace, monospace" font-size="10.5" fill="#22D3EE">向量维度 1024</text>
+  </g>
+  <line x1="572" y1="182" x2="596" y2="182" stroke="#22D3EE" stroke-width="1.8" marker-end="url(#arrR)"/>
+
+  <!-- Step 4 -->
+  <g transform="translate(600, 94)">
+    <rect width="160" height="176" rx="13" fill="#131F38" stroke="#8B5CF6" stroke-width="1.3"/>
+    <text x="14" y="30" font-family="ui-sans-serif, sans-serif" font-size="13.5" font-weight="700" fill="#C084FC">4. 粗召回 + 重排</text>
+    <text x="14" y="56" font-family="ui-sans-serif, sans-serif" font-size="11.2" fill="#CBD5E1">先召回 Top 12~15</text>
+    <text x="14" y="76" font-family="ui-sans-serif, sans-serif" font-size="11.2" fill="#CBD5E1">经 Rerank 精选前 4</text>
+    <text x="14" y="96" font-family="ui-sans-serif, sans-serif" font-size="11.2" fill="#CBD5E1">阈值过滤低相关片段</text>
+    <rect x="12" y="122" width="136" height="38" rx="7" fill="#0B1324"/>
+    <text x="20" y="145" font-family="ui-monospace, monospace" font-size="10.5" fill="#C084FC">threshold ≥ 0.45</text>
+  </g>
+  <line x1="760" y1="182" x2="784" y2="182" stroke="#22D3EE" stroke-width="1.8" marker-end="url(#arrR)"/>
+
+  <!-- Step 5 -->
+  <g transform="translate(788, 94)">
+    <rect width="136" height="176" rx="13" fill="#131F38" stroke="#10B981" stroke-width="1.3"/>
+    <text x="14" y="30" font-family="ui-sans-serif, sans-serif" font-size="13.5" font-weight="700" fill="#6EE7B7">5. 溯源生成</text>
+    <text x="14" y="58" font-family="ui-sans-serif, sans-serif" font-size="11.2" fill="#CBD5E1">注入系统提示词</text>
+    <text x="14" y="78" font-family="ui-sans-serif, sans-serif" font-size="11.2" fill="#CBD5E1">要求标注引用来源</text>
+    <text x="14" y="98" font-family="ui-sans-serif, sans-serif" font-size="11.2" fill="#CBD5E1">未命中明确拒答</text>
+    <rect x="12" y="122" width="112" height="38" rx="7" fill="#0B1324"/>
+    <text x="20" y="145" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#34D399">大幅降低幻觉</text>
+  </g>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" fill="none">
+  <defs>
+    <linearGradient id="bgIT" x1="0" y1="0" x2="960" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <marker id="arrIT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrITG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#34D399"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="400" rx="18" fill="url(#bgIT)" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="36" y="42" font-family="ui-sans-serif, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#F8FAFC">沉浸式翻译技术文档处理链路与双通道模型架构</text>
+  <text x="36" y="64" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#94A3B8">DOM Content Extraction → Chunking &amp; Rate Limiter → Dual-Channel LLM (Cloud / Local) → Bilingual Injection</text>
+
+  <!-- Stage 1: Sources -->
+  <g transform="translate(36, 94)">
+    <rect width="184" height="196" rx="14" fill="#131F38" stroke="#06B6D4" stroke-width="1.4"/>
+    <text x="16" y="30" font-family="ui-sans-serif, sans-serif" font-size="13.5" font-weight="700" fill="#22D3EE">1. 内容识别与清洗</text>
+    <rect x="14" y="46" width="156" height="32" rx="7" fill="#0B1324" stroke="#1E293B"/>
+    <text x="24" y="66" font-family="ui-sans-serif, sans-serif" font-size="11.5" fill="#E2E8F0">网页正文 DOM 主干提取</text>
+    <rect x="14" y="86" width="156" height="32" rx="7" fill="#0B1324" stroke="#1E293B"/>
+    <text x="24" y="106" font-family="ui-sans-serif, sans-serif" font-size="11.5" fill="#E2E8F0">PDF 双栏与公式区保护</text>
+    <rect x="14" y="126" width="156" height="32" rx="7" fill="#0B1324" stroke="#1E293B"/>
+    <text x="24" y="146" font-family="ui-sans-serif, sans-serif" font-size="11.5" fill="#E2E8F0">视频字幕 / 输入框捕获</text>
+    <text x="16" y="180" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">跳过 &lt;pre&gt; / &lt;code&gt; 节点</text>
+  </g>
+  <line x1="220" y1="192" x2="250" y2="192" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrIT)"/>
+
+  <!-- Stage 2: Scheduler & Prompt -->
+  <g transform="translate(254, 94)">
+    <rect width="206" height="196" rx="14" fill="#131F38" stroke="#3B82F6" stroke-width="1.4"/>
+    <text x="16" y="30" font-family="ui-sans-serif, sans-serif" font-size="13.5" font-weight="700" fill="#60A5FA">2. 分段队列与术语注入</text>
+    <text x="16" y="58" font-family="ui-sans-serif, sans-serif" font-size="11.5" fill="#CBD5E1">• 按视口可见区优先调度</text>
+    <text x="16" y="80" font-family="ui-sans-serif, sans-serif" font-size="11.5" fill="#CBD5E1">• 段落合并（800~1800字）</text>
+    <text x="16" y="102" font-family="ui-sans-serif, sans-serif" font-size="11.5" fill="#CBD5E1">• RPS 并发限流防 429</text>
+    <text x="16" y="124" font-family="ui-sans-serif, sans-serif" font-size="11.5" fill="#CBD5E1">• 注入工程术语保护规则</text>
+    <rect x="14" y="144" width="178" height="36" rx="8" fill="#0B1324" stroke="#1E3A8A"/>
+    <text x="24" y="160" font-family="ui-monospace, monospace" font-size="10.5" fill="#93C5FD">IndexedDB 本地译文缓存</text>
+    <text x="24" y="174" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#94A3B8">二次打开零 Token 消耗</text>
+  </g>
+  <line x1="460" y1="150" x2="498" y2="150" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrIT)"/>
+  <line x1="460" y1="234" x2="498" y2="234" stroke="#34D399" stroke-width="2" marker-end="url(#arrITG)"/>
+
+  <!-- Stage 3: Dual Model Channels -->
+  <g transform="translate(502, 94)">
+    <rect width="214" height="90" rx="12" fill="#172554" stroke="#3B82F6" stroke-width="1.3"/>
+    <text x="14" y="25" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="700" fill="#93C5FD">云端高性价比通道</text>
+    <text x="14" y="46" font-family="ui-monospace, monospace" font-size="10.5" fill="#E2E8F0">DeepSeek / OpenAI 兼容</text>
+    <text x="14" y="65" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#CBD5E1">公开文档 / 论文 / 并发 5~10</text>
+    <text x="14" y="81" font-family="ui-monospace, monospace" font-size="10" fill="#60A5FA">可选自建中转代理聚合缓存</text>
+  </g>
+  <g transform="translate(502, 200)">
+    <rect width="214" height="90" rx="12" fill="#064E3B" stroke="#10B981" stroke-width="1.3"/>
+    <text x="14" y="25" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="700" fill="#6EE7B7">本地离线隐私通道</text>
+    <text x="14" y="46" font-family="ui-monospace, monospace" font-size="10.5" fill="#E2E8F0">Ollama 127.0.0.1:11434</text>
+    <text x="14" y="65" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#D1FAE5">内网文档 / 零外传 / 零费用</text>
+    <text x="14" y="81" font-family="ui-monospace, monospace" font-size="10" fill="#34D399">需配 OLLAMA_ORIGINS="*"</text>
+  </g>
+
+  <line x1="716" y1="192" x2="748" y2="192" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrIT)"/>
+
+  <!-- Stage 4: Rendering -->
+  <g transform="translate(752, 94)">
+    <rect width="172" height="196" rx="14" fill="#131F38" stroke="#8B5CF6" stroke-width="1.4"/>
+    <text x="16" y="30" font-family="ui-sans-serif, sans-serif" font-size="13.5" font-weight="700" fill="#C084FC">3. 无损双语回填</text>
+    <text x="16" y="60" font-family="ui-sans-serif, sans-serif" font-size="11.5" fill="#CBD5E1">• 原文与译文逐段对照</text>
+    <text x="16" y="84" font-family="ui-sans-serif, sans-serif" font-size="11.5" fill="#CBD5E1">• 保留链接与高亮样式</text>
+    <text x="16" y="108" font-family="ui-sans-serif, sans-serif" font-size="11.5" fill="#CBD5E1">• 支持弱化/下划线主题</text>
+    <text x="16" y="132" font-family="ui-sans-serif, sans-serif" font-size="11.5" fill="#CBD5E1">• 站点级域名白/黑名单</text>
+    <rect x="14" y="150" width="144" height="30" rx="8" fill="#1E1B4B"/>
+    <text x="24" y="169" font-family="ui-monospace, monospace" font-size="10.5" fill="#A5B4FC">Alt+A 秒切双语视图</text>
+  </g>
+
+  <!-- Bottom note -->
+  <rect x="36" y="316" width="888" height="56" rx="12" fill="#0E172A" stroke="#1E293B"/>
+  <text x="54" y="340" font-family="ui-sans-serif, sans-serif" font-size="12" font-weight="700" fill="#38BDF8">安全与成本分级建议：</text>
+  <text x="190" y="340" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#CBD5E1">公开英文技术文档与 GitHub 走 DeepSeek 高性价比模型；公司内网域（如 *.corp / localhost）加入排除列表或仅走本地 Ollama。</text>
+  <text x="54" y="360" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#94A3B8">搭配自建轻量本地缓存代理，可实现多浏览器共享译文缓存与请求限流保护。</text>
+</svg>

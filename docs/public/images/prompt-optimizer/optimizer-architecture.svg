@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" fill="none">
+  <defs>
+    <linearGradient id="bgPO" x1="0" y1="0" x2="960" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <marker id="arrPO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#818CF8"/>
+    </marker>
+    <marker id="arrPOG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#34D399"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="420" rx="18" fill="url(#bgPO)" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="36" y="42" font-family="ui-sans-serif, 'PingFang SC', sans-serif" font-size="19" font-weight="700" fill="#F8FAFC">Prompt Optimizer 全链路架构：多端接入、评测引擎与 MCP 资产复用</text>
+  <text x="36" y="64" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#94A3B8">Multi-Surface UI / Self-Hosted Docker · Variable Template Engine · Arena A/B Eval · MCP Server</text>
+
+  <!-- Top Row: 4 Deployment Surfaces -->
+  <g transform="translate(36, 86)">
+    <rect width="208" height="62" rx="11" fill="#131F38" stroke="#3B82F6" stroke-width="1.2"/>
+    <text x="16" y="26" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="700" fill="#93C5FD">桌面客户端</text>
+    <text x="16" y="46" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#94A3B8">本地存储 · 零跨域直连 API</text>
+
+    <rect x="226" width="208" height="62" rx="11" fill="#131F38" stroke="#6366F1" stroke-width="1.2"/>
+    <text x="242" y="26" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="700" fill="#A5B4FC">Docker 自托管 Web</text>
+    <text x="242" y="46" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#94A3B8">密码鉴权 · 团队跨设备共享</text>
+
+    <rect x="452" width="208" height="62" rx="11" fill="#131F38" stroke="#06B6D4" stroke-width="1.2"/>
+    <text x="468" y="26" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="700" fill="#22D3EE">Chrome 浏览器扩展</text>
+    <text x="468" y="46" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#94A3B8">网页内随时润色与调用模板</text>
+
+    <rect x="678" width="210" height="62" rx="11" fill="#131F38" stroke="#10B981" stroke-width="1.2"/>
+    <text x="694" y="26" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#6EE7B7">MCP Server (stdio)</text>
+    <text x="694" y="46" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#94A3B8">供 Codex / Cursor / Cherry 调用</text>
+  </g>
+
+  <line x1="480" y1="148" x2="480" y2="178" stroke="#818CF8" stroke-width="2" marker-end="url(#arrPO)"/>
+
+  <!-- Core Engine -->
+  <rect x="36" y="182" width="888" height="122" rx="14" fill="#111C33" stroke="#4F46E5" stroke-width="1.4"/>
+  <text x="56" y="210" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="700" fill="#C7D2FE">核心引擎 · 提示词优化、变量管理与多模型竞技场</text>
+
+  <g transform="translate(56, 224)">
+    <rect width="268" height="62" rx="10" fill="#0B1324" stroke="#6366F1" stroke-opacity="0.6"/>
+    <text x="14" y="24" font-family="ui-sans-serif, sans-serif" font-size="12.5" font-weight="700" fill="#A5B4FC">结构化改写引擎</text>
+    <text x="14" y="44" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#94A3B8">System / User / 变量 {{var}} 迭代优化</text>
+
+    <rect x="290" width="268" height="62" rx="10" fill="#0B1324" stroke="#06B6D4" stroke-opacity="0.6"/>
+    <text x="304" y="24" font-family="ui-sans-serif, sans-serif" font-size="12.5" font-weight="700" fill="#22D3EE">多模型竞技场（Arena）</text>
+    <text x="304" y="44" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#94A3B8">同题并发对比输出结构、耗时与稳定性</text>
+
+    <rect x="580" width="268" height="62" rx="10" fill="#0B1324" stroke="#10B981" stroke-opacity="0.6"/>
+    <text x="594" y="24" font-family="ui-sans-serif, sans-serif" font-size="12.5" font-weight="700" fill="#34D399">资产库与版本历史</text>
+    <text x="594" y="44" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#94A3B8">收藏归档 · 导入导出 · 多轮工具调用测试</text>
+  </g>
+
+  <line x1="480" y1="304" x2="480" y2="334" stroke="#34D399" stroke-width="2" marker-end="url(#arrPOG)"/>
+
+  <!-- Bottom Providers -->
+  <rect x="36" y="338" width="888" height="54" rx="12" fill="#0E1B2A" stroke="#065F46"/>
+  <text x="56" y="370" font-family="ui-sans-serif, sans-serif" font-size="12.5" font-weight="700" fill="#6EE7B7">模型服务层：</text>
+  <text x="148" y="370" font-family="ui-monospace, monospace" font-size="12" fill="#CBD5E1">DeepSeek API  ·  OpenAI / Claude / Gemini  ·  Ollama 本地模型 (127.0.0.1:11434/v1)  ·  自定义中转</text>
+</svg>

@@ -40,7 +40,9 @@ export default defineConfig({
           text: '文章目录',
           items: [
             { text: '全部文章', link: '/posts/' },
-            { text: '个人桌面 AI 提效三件套实战：Cherry Studio、Prompt Optimizer 与沉浸式翻译协同配置指南', link: '/posts/2026-12-31-personal-ai-desktop-trio-practice' },
+            { text: 'Cherry Studio 深度工程实践：多模型路由、本地 RAG 知识库调优与 MCP 工作台搭建', link: '/posts/2026-12-31-cherry-studio-workstation-guide' },
+            { text: 'Prompt Optimizer 工程化实战：变量模板设计、多模型竞技场评测与 MCP / Docker 自托管', link: '/posts/2026-12-31-prompt-optimizer-engineering-guide' },
+            { text: '沉浸式翻译工程化配置实战：自定义模型接入、专业术语 Prompt 与 PDF 双语工作流', link: '/posts/2026-12-31-immersive-translate-engineering-guide' },
             { text: 'Orca 多 Agent 并发编排架构实战：基于 Git Worktree 隔离、DAG 调度与浏览器闭环验收的工程实践', link: '/posts/2026-12-31-orca-multi-agent-engineering-practice' },
             { text: 'AI 编程从零到一实战指南：配置 Codex、DeepSeek、Skills 与本地模型', link: '/posts/2026-12-31-ai-coding-agent-dev-workflow-practice' },
             { text: 'AI 前端应用提效实战：把需求拆解、组件生成、联调与 Review 串成闭环', link: '/posts/2026-12-31-ai-frontend-efficiency' },
