@@ -3,78 +3,283 @@ import { computed, ref } from 'vue'
 import { data as posts } from '../posts.data'
 
 const selectedTag = ref<string>('全部')
+const keyword = ref<string>('')
 
-const allTags = computed(() => {
-  const set = new Set<string>()
+const tagCounts = computed(() => {
+  const map = new Map<string, number>()
   for (const post of posts) {
     for (const tag of post.tags) {
-      set.add(tag)
+      map.set(tag, (map.get(tag) || 0) + 1)
     }
   }
-  return ['全部', ...Array.from(set)]
+  const sorted = Array.from(map.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  return [{ name: '全部', count: posts.length }, ...sorted.map(([name, count]) => ({ name, count }))]
 })
 
 const filteredPosts = computed(() => {
-  if (selectedTag.value === '全部') return posts
-  return posts.filter((post) => post.tags.includes(selectedTag.value))
+  const q = keyword.value.trim().toLowerCase()
+  return posts.filter((post) => {
+    const matchTag = selectedTag.value === '全部' || post.tags.includes(selectedTag.value)
+    if (!matchTag) return false
+    if (!q) return true
+    return (
+      post.title.toLowerCase().includes(q) ||
+      post.description.toLowerCase().includes(q) ||
+      post.tags.some((t) => t.toLowerCase().includes(q))
+    )
+  })
 })
+
+const showFeatured = computed(() => selectedTag.value === '全部' && !keyword.value.trim() && filteredPosts.value.length > 0)
+const featuredPost = computed(() => (showFeatured.value ? filteredPosts.value[0] : null))
+const gridPosts = computed(() => (showFeatured.value ? filteredPosts.value.slice(1) : filteredPosts.value))
 </script>
 
 <template>
-  <div class="post-list-wrapper">
-    <div v-if="allTags.length > 1" class="tag-bar">
-      <button
-        v-for="tag in allTags"
-        :key="tag"
-        type="button"
-        class="tag-btn"
-        :class="{ active: selectedTag === tag }"
-        @click="selectedTag = tag"
-      >
-        {{ tag }}
-      </button>
-    </div>
+  <div class="posts-page hai-section">
+    <!-- Hero Header -->
+    <header class="page-hero">
+      <div class="page-hero-top">
+        <div>
+          <span class="eyebrow">WRITING ARCHIVE</span>
+          <h1 class="page-title">全部文章</h1>
+          <p class="page-subtitle">
+            沉淀前端工程化、AI Agent 工作流与个人基础设施运维实践，按发布时间倒序排列。
+          </p>
+        </div>
+        <a href="/rss.xml" target="_blank" rel="noreferrer" class="rss-pill">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M4 11a9 9 0 0 1 9 9" />
+            <path d="M4 4a16 16 0 0 1 16 16" />
+            <circle cx="5" cy="19" r="1.5" fill="currentColor" />
+          </svg>
+          <span>RSS 订阅</span>
+        </a>
+      </div>
 
-    <div class="post-cards">
+      <!-- Filter & Search Controls -->
+      <div class="controls-bar">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            v-model="keyword"
+            type="search"
+            placeholder="按标题、简介或标签筛选文章..."
+            aria-label="筛选文章"
+          />
+          <span class="result-count">{{ filteredPosts.length }} 篇</span>
+        </div>
+
+        <div v-if="tagCounts.length > 1" class="tag-bar">
+          <button
+            v-for="tag in tagCounts"
+            :key="tag.name"
+            type="button"
+            class="tag-btn"
+            :class="{ active: selectedTag === tag.name }"
+            @click="selectedTag = tag.name"
+          >
+            <span>{{ tag.name }}</span>
+            <span class="tag-count">{{ tag.count }}</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Featured Latest Post -->
+    <a v-if="featuredPost" :href="featuredPost.url" class="featured-card">
+      <div class="featured-top">
+        <div class="featured-meta">
+          <span class="badge-featured">最新发布</span>
+          <span>{{ featuredPost.date }}</span>
+          <span class="dot">·</span>
+          <span>约 {{ featuredPost.readingTime }} 分钟阅读</span>
+          <span v-if="featuredPost.wordCount" class="dot">·</span>
+          <span v-if="featuredPost.wordCount">{{ featuredPost.wordCount }} 字</span>
+        </div>
+        <span class="card-arrow">阅读全文 →</span>
+      </div>
+
+      <h2 class="featured-title">{{ featuredPost.title }}</h2>
+      <p v-if="featuredPost.description" class="featured-desc">{{ featuredPost.description }}</p>
+
+      <div v-if="featuredPost.tags.length" class="card-tags">
+        <span v-for="tag in featuredPost.tags" :key="tag" class="post-tag">
+          # {{ tag }}
+        </span>
+      </div>
+    </a>
+
+    <!-- Grid Posts -->
+    <div v-if="gridPosts.length" class="post-grid">
       <a
-        v-for="post in filteredPosts"
+        v-for="post in gridPosts"
         :key="post.url"
         :href="post.url"
         class="post-card"
       >
         <div class="post-meta">
-          <span class="post-date">{{ post.date }}</span>
-          <div class="post-tags">
-            <span v-for="tag in post.tags" :key="tag" class="post-tag">
-              #{{ tag }}
-            </span>
+          <div class="meta-left">
+            <span>{{ post.date }}</span>
+            <span class="dot">·</span>
+            <span>约 {{ post.readingTime }} 分钟</span>
           </div>
+          <span class="mini-arrow">↗</span>
         </div>
         <h3 class="post-title">{{ post.title }}</h3>
         <p v-if="post.description" class="post-desc">{{ post.description }}</p>
+        <div v-if="post.tags.length" class="card-tags">
+          <span v-for="tag in post.tags" :key="tag" class="post-tag">
+            # {{ tag }}
+          </span>
+        </div>
       </a>
+    </div>
+
+    <!-- Empty State -->
+    <div v-if="filteredPosts.length === 0" class="empty-state">
+      <div class="empty-title">没有匹配到相关文章</div>
+      <p class="empty-desc">可以换个关键词，或重置标签筛选查看全部内容。</p>
+      <button type="button" class="reset-btn" @click="selectedTag = '全部'; keyword = ''">
+        重置筛选
+      </button>
     </div>
   </div>
 </template>
 
 <style scoped>
-.post-list-wrapper {
-  margin-top: 1.5rem;
+.page-hero {
+  margin-bottom: 2.25rem;
+}
+
+.page-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--vp-c-brand-1);
+  margin-bottom: 0.45rem;
+}
+
+.page-title {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--vp-c-text-1);
+  line-height: 1.2;
+}
+
+.page-subtitle {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--vp-c-text-2);
+  line-height: 1.65;
+  max-width: 640px;
+}
+
+.rss-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 25%, transparent);
+  transition: all 0.2s ease;
+}
+
+.rss-pill:hover {
+  transform: translateY(-1px);
+  background: var(--vp-c-brand-1);
+  color: #fff;
+}
+
+.controls-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 460px;
+  border-radius: 14px;
+  border: 1px solid var(--hai-card-border);
+  background: var(--hai-card-bg);
+  padding: 0 0.9rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-box:focus-within {
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 0 0 3px var(--vp-c-brand-soft);
+}
+
+.search-icon {
+  color: var(--vp-c-text-3);
+  flex-shrink: 0;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0.7rem 0.65rem;
+  font-size: 0.9rem;
+  color: var(--vp-c-text-1);
+}
+
+.search-box input::placeholder {
+  color: var(--vp-c-text-3);
+}
+
+.result-count {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  flex-shrink: 0;
 }
 
 .tag-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 1.25rem;
 }
 
 .tag-btn {
-  padding: 0.25rem 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.34rem 0.82rem;
   border-radius: 999px;
-  font-size: 0.85rem;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
+  font-size: 0.84rem;
+  font-weight: 500;
+  border: 1px solid var(--hai-card-border);
+  background: var(--hai-card-bg);
   color: var(--vp-c-text-2);
   cursor: pointer;
   transition: all 0.2s ease;
@@ -86,65 +291,208 @@ const filteredPosts = computed(() => {
 }
 
 .tag-btn.active {
-  background: var(--vp-c-brand-1);
-  border-color: var(--vp-c-brand-1);
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  border-color: transparent;
   color: #fff;
 }
 
-.post-cards {
+.tag-count {
+  font-size: 0.74rem;
+  opacity: 0.78;
+}
+
+/* Featured Card */
+.featured-card {
+  display: block;
+  margin-bottom: 1.5rem;
+  padding: 1.85rem 2rem;
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 32%, var(--hai-card-border));
+  background:
+    radial-gradient(circle at top right, color-mix(in srgb, var(--vp-c-brand-1) 12%, transparent), transparent 55%),
+    var(--hai-card-bg);
+  box-shadow: var(--hai-card-shadow);
+  text-decoration: none !important;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.featured-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--vp-c-brand-1);
+  box-shadow: var(--hai-card-hover-shadow);
+}
+
+.featured-top {
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.featured-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  color: var(--vp-c-text-2);
+}
+
+.badge-featured {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2563eb, #06b6d4);
+  color: #fff;
+}
+
+.card-arrow {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+}
+
+.featured-title {
+  margin: 0 0 0.7rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+  color: var(--vp-c-text-1);
+}
+
+.featured-desc {
+  margin: 0 0 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: var(--vp-c-text-2);
+  max-width: 780px;
+}
+
+/* Grid Cards */
+.post-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .post-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .post-card {
-  display: block;
-  padding: 1.25rem 1.5rem;
-  border-radius: 12px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.65rem;
+  border-radius: 18px;
+  border: 1px solid var(--hai-card-border);
+  background: var(--hai-card-bg);
+  box-shadow: var(--hai-card-shadow);
   text-decoration: none !important;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .post-card:hover {
+  transform: translateY(-4px);
   border-color: var(--vp-c-brand-1);
-  transform: translateY(-2px);
+  box-shadow: var(--hai-card-hover-shadow);
 }
 
 .post-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
   gap: 0.5rem;
   font-size: 0.82rem;
   color: var(--vp-c-text-2);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.7rem;
 }
 
-.post-tags {
+.meta-left {
   display: flex;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.42rem;
 }
 
-.post-tag {
+.dot {
+  opacity: 0.45;
+}
+
+.mini-arrow {
+  color: var(--vp-c-text-3);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.post-card:hover .mini-arrow {
   color: var(--vp-c-brand-1);
+  transform: translate(2px, -2px);
 }
 
 .post-title {
-  margin: 0 0 0.4rem !important;
-  font-size: 1.15rem;
-  font-weight: 600;
+  margin: 0 0 0.55rem;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.45;
   color: var(--vp-c-text-1);
-  border-top: none !important;
-  padding-top: 0 !important;
 }
 
 .post-desc {
-  margin: 0 !important;
-  font-size: 0.92rem;
+  margin: 0 0 1.15rem;
+  font-size: 0.9rem;
   color: var(--vp-c-text-2);
-  line-height: 1.6;
+  line-height: 1.68;
+  flex: 1;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.post-tag {
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 0.16rem 0.58rem;
+  border-radius: 999px;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  border-radius: 18px;
+  border: 1px dashed var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+}
+
+.empty-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+  margin-bottom: 0.35rem;
+}
+
+.empty-desc {
+  margin: 0 0 1rem;
+  font-size: 0.88rem;
+  color: var(--vp-c-text-2);
+}
+
+.reset-btn {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: none;
+  background: var(--vp-c-brand-1);
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
 }
 </style>

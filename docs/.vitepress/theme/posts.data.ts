@@ -7,6 +7,8 @@ export interface PostItem {
   timestamp: number
   description: string
   tags: string[]
+  wordCount: number
+  readingTime: number
 }
 
 declare const data: PostItem[]
@@ -33,12 +35,28 @@ function formatDate(raw: unknown, ts: number): string {
   return `${y}-${m}-${day}`
 }
 
+function estimateReading(src?: string): { wordCount: number; readingTime: number } {
+  if (!src) return { wordCount: 0, readingTime: 1 }
+  // 去掉 frontmatter 与代码块噪声，估算中文字符与英文单词数
+  const cleaned = src
+    .replace(/^---[\s\S]*?---\s*/, '')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/[#>*`_\-\[\]()]/g, ' ')
+  const cnMatches = cleaned.match(/[\u4e00-\u9fa5]/g) || []
+  const enMatches = cleaned.replace(/[\u4e00-\u9fa5]/g, ' ').match(/[A-Za-z0-9_]+/g) || []
+  const wordCount = cnMatches.length + enMatches.length
+  const readingTime = Math.max(1, Math.ceil(cnMatches.length / 320 + enMatches.length / 200))
+  return { wordCount, readingTime }
+}
+
 export default createContentLoader('posts/*.md', {
+  includeSrc: true,
   transform(rawData): PostItem[] {
     return rawData
       .filter((page) => page.url !== '/posts/' && page.frontmatter?.draft !== true)
       .map((page) => {
         const timestamp = parseTimestamp(page.frontmatter?.date)
+        const { wordCount, readingTime } = estimateReading(page.src)
         return {
           title: String(page.frontmatter?.title || '未命名文章'),
           url: page.url,
@@ -47,7 +65,9 @@ export default createContentLoader('posts/*.md', {
           description: String(page.frontmatter?.description || ''),
           tags: Array.isArray(page.frontmatter?.tags)
             ? page.frontmatter.tags.map(String)
-            : []
+            : [],
+          wordCount,
+          readingTime
         }
       })
       .sort((a, b) => b.timestamp - a.timestamp || b.url.localeCompare(a.url))

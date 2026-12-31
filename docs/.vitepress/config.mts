@@ -15,8 +15,9 @@ export default defineConfig({
   lastUpdated: true,
 
   head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
     ['link', { rel: 'alternate', type: 'application/rss+xml', title: SITE_TITLE, href: `${SITE_URL}/rss.xml` }],
-    ['meta', { name: 'theme-color', content: '#3b82f6' }]
+    ['meta', { name: 'theme-color', content: '#2563eb' }]
   ],
 
   sitemap: {
@@ -24,6 +25,7 @@ export default defineConfig({
   },
 
   themeConfig: {
+    logo: '/logo.svg',
     siteTitle: 'Haiyingshi',
     nav: [
       { text: '首页', link: '/' },
