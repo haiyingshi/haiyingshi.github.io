@@ -38,14 +38,13 @@ const gridPosts = computed(() => (showFeatured.value ? filteredPosts.value.slice
 <template>
   <div class="hai-page-shell">
     <div class="posts-page hai-section">
-      <!-- Editorial Header -->
+      <!-- Page Header -->
       <header class="page-hero">
         <div class="page-hero-top">
           <div>
-            <span class="eyebrow">WRITING ARCHIVE</span>
             <h1 class="page-title">全部文章</h1>
             <p class="page-subtitle">
-              记录前端工程化、AI Agent 实战与轻量基础设施运维经验，按发布时间倒序整理。
+              记录前端工程实践、AI 工具开发与个人服务器运维笔记，按发布时间倒序排列。
             </p>
           </div>
           <a href="/rss.xml" target="_blank" rel="noreferrer" class="rss-pill">
@@ -90,13 +89,12 @@ const gridPosts = computed(() => (showFeatured.value ? filteredPosts.value.slice
         </div>
       </header>
 
-      <!-- Featured Latest Post -->
+      <!-- Latest Post -->
       <a v-if="featuredPost" :href="featuredPost.url" class="featured-card">
-        <div class="featured-accent" aria-hidden="true" />
         <div class="featured-body">
           <div class="featured-top">
             <div class="featured-meta">
-              <span class="badge-featured">最新发布</span>
+              <span class="badge-featured">最新</span>
               <span>{{ featuredPost.date }}</span>
               <span class="dot">·</span>
               <span>约 {{ featuredPost.readingTime }} 分钟阅读</span>
@@ -157,7 +155,7 @@ const gridPosts = computed(() => (showFeatured.value ? filteredPosts.value.slice
 
 <style scoped>
 .page-hero {
-  margin-bottom: 2.25rem;
+  margin-bottom: 2.15rem;
 }
 
 .page-hero-top {
@@ -166,53 +164,44 @@ const gridPosts = computed(() => (showFeatured.value ? filteredPosts.value.slice
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1rem;
-  margin-bottom: 1.6rem;
-}
-
-.eyebrow {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--vp-c-brand-1);
-  margin-bottom: 0.45rem;
+  margin-bottom: 1.5rem;
 }
 
 .page-title {
-  margin: 0 0 0.55rem;
-  font-size: clamp(2rem, 3.4vw, 2.65rem);
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
   font-weight: 800;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   color: var(--vp-c-text-1);
-  line-height: 1.18;
+  line-height: 1.2;
 }
 
 .page-subtitle {
   margin: 0;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   color: var(--vp-c-text-2);
-  line-height: 1.7;
-  max-width: 640px;
+  line-height: 1.68;
+  max-width: 620px;
 }
 
 .rss-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.52rem 1.05rem;
+  padding: 0.5rem 1.02rem;
   border-radius: 999px;
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
   color: var(--vp-c-brand-1);
   background: var(--hai-card-bg);
-  border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 28%, var(--hai-card-border));
+  border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 26%, var(--hai-card-border));
   box-shadow: var(--hai-card-shadow);
   transition: transform 0.25s var(--hai-ease), background-color 0.2s ease, color 0.2s ease;
 }
 
 .rss-pill:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
   background: var(--vp-c-brand-1);
   color: #fff;
 }
@@ -280,7 +269,7 @@ const gridPosts = computed(() => (showFeatured.value ? filteredPosts.value.slice
   display: inline-flex;
   align-items: center;
   gap: 0.38rem;
-  padding: 0.36rem 0.85rem;
+  padding: 0.35rem 0.84rem;
   border-radius: 999px;
   font-size: 0.84rem;
   font-weight: 500;
@@ -297,10 +286,9 @@ const gridPosts = computed(() => (showFeatured.value ? filteredPosts.value.slice
 }
 
 .tag-btn.active {
-  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 52%, #06b6d4 100%);
-  border-color: transparent;
+  background: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
   color: #fff;
-  box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.36);
 }
 
 .tag-count {
@@ -308,34 +296,25 @@ const gridPosts = computed(() => (showFeatured.value ? filteredPosts.value.slice
   opacity: 0.8;
 }
 
-/* Featured Card */
 .featured-card {
   display: block;
-  overflow: hidden;
-  margin-bottom: 1.5rem;
-  border-radius: 22px;
-  border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 28%, var(--hai-card-border));
-  background:
-    radial-gradient(circle at top right, color-mix(in srgb, var(--vp-c-brand-1) 14%, transparent), transparent 55%),
-    var(--hai-card-bg);
+  margin-bottom: 1.4rem;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 24%, var(--hai-card-border));
+  background: var(--hai-card-bg);
   box-shadow: var(--hai-card-inset), var(--hai-card-shadow);
   text-decoration: none !important;
   transition: transform 0.3s var(--hai-ease), border-color 0.25s ease, box-shadow 0.3s var(--hai-ease);
 }
 
 .featured-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: var(--vp-c-brand-1);
   box-shadow: var(--hai-card-inset), var(--hai-card-hover-shadow);
 }
 
-.featured-accent {
-  height: 3px;
-  background: linear-gradient(90deg, #2563eb 0%, #6366f1 50%, #06b6d4 100%);
-}
-
 .featured-body {
-  padding: 1.85rem 2rem;
+  padding: 1.8rem 2rem;
 }
 
 .featured-top {
@@ -344,7 +323,7 @@ const gridPosts = computed(() => (showFeatured.value ? filteredPosts.value.slice
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.85rem;
 }
 
 .featured-meta {
@@ -358,10 +337,10 @@ const gridPosts = computed(() => (showFeatured.value ? filteredPosts.value.slice
 
 .badge-featured {
   font-size: 0.72rem;
-  font-weight: 700;
-  padding: 0.16rem 0.62rem;
+  font-weight: 600;
+  padding: 0.14rem 0.56rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, #2563eb, #06b6d4);
+  background: var(--vp-c-brand-1);
   color: #fff;
 }
 
@@ -372,27 +351,26 @@ const gridPosts = computed(() => (showFeatured.value ? filteredPosts.value.slice
 }
 
 .featured-title {
-  margin: 0 0 0.7rem;
-  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
-  font-weight: 800;
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.22rem, 2.2vw, 1.5rem);
+  font-weight: 750;
   line-height: 1.38;
   letter-spacing: -0.02em;
   color: var(--vp-c-text-1);
 }
 
 .featured-desc {
-  margin: 0 0 1.25rem;
-  font-size: 0.95rem;
+  margin: 0 0 1.2rem;
+  font-size: 0.94rem;
   line-height: 1.74;
   color: var(--vp-c-text-2);
   max-width: 780px;
 }
 
-/* Grid Cards */
 .post-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
+  gap: 1.2rem;
 }
 
 @media (min-width: 768px) {
@@ -404,8 +382,8 @@ const gridPosts = computed(() => (showFeatured.value ? filteredPosts.value.slice
 .post-card {
   display: flex;
   flex-direction: column;
-  padding: 1.55rem 1.7rem;
-  border-radius: 20px;
+  padding: 1.5rem 1.65rem;
+  border-radius: 18px;
   border: 1px solid var(--hai-card-border);
   background: var(--hai-card-bg);
   box-shadow: var(--hai-card-inset), var(--hai-card-shadow);
@@ -414,7 +392,7 @@ const gridPosts = computed(() => (showFeatured.value ? filteredPosts.value.slice
 }
 
 .post-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: var(--hai-card-border-hover);
   box-shadow: var(--hai-card-inset), var(--hai-card-hover-shadow);
 }
@@ -426,7 +404,7 @@ const gridPosts = computed(() => (showFeatured.value ? filteredPosts.value.slice
   gap: 0.5rem;
   font-size: 0.82rem;
   color: var(--vp-c-text-2);
-  margin-bottom: 0.72rem;
+  margin-bottom: 0.7rem;
 }
 
 .meta-left {
@@ -446,20 +424,20 @@ const gridPosts = computed(() => (showFeatured.value ? filteredPosts.value.slice
 
 .post-card:hover .mini-arrow {
   color: var(--vp-c-brand-1);
-  transform: translate(3px, -3px);
+  transform: translate(2px, -2px);
 }
 
 .post-title {
   margin: 0 0 0.55rem;
-  font-size: 1.12rem;
-  font-weight: 750;
+  font-size: 1.1rem;
+  font-weight: 700;
   line-height: 1.46;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.012em;
   color: var(--vp-c-text-1);
 }
 
 .post-desc {
-  margin: 0 0 1.2rem;
+  margin: 0 0 1.15rem;
   font-size: 0.9rem;
   color: var(--vp-c-text-2);
   line-height: 1.7;
@@ -469,13 +447,13 @@ const gridPosts = computed(() => (showFeatured.value ? filteredPosts.value.slice
 .card-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.42rem;
+  gap: 0.4rem;
 }
 
 .post-tag {
   font-size: 0.76rem;
   font-weight: 500;
-  padding: 0.18rem 0.6rem;
+  padding: 0.16rem 0.58rem;
   border-radius: 999px;
   color: var(--vp-c-brand-1);
   background: var(--vp-c-brand-soft);
@@ -484,7 +462,7 @@ const gridPosts = computed(() => (showFeatured.value ? filteredPosts.value.slice
 .empty-state {
   text-align: center;
   padding: 3.5rem 1.5rem;
-  border-radius: 20px;
+  border-radius: 18px;
   border: 1px dashed var(--vp-c-divider);
   background: var(--vp-c-bg-soft);
 }
@@ -506,7 +484,7 @@ const gridPosts = computed(() => (showFeatured.value ? filteredPosts.value.slice
   padding: 0.48rem 1.1rem;
   border-radius: 999px;
   border: none;
-  background: linear-gradient(135deg, #2563eb, #06b6d4);
+  background: var(--vp-c-brand-1);
   color: #fff;
   font-size: 0.86rem;
   font-weight: 600;

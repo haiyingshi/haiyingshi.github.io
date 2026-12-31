@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" fill="none">
+  <defs>
+    <radialGradient id="meshL" cx="50%" cy="50%" r="54%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#06B6D4" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="winBgL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <filter id="dropL" x="-12%" y="-14%" width="124%" height="136%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.09"/>
+    </filter>
+  </defs>
+
+  <ellipse cx="230" cy="150" rx="205" ry="125" fill="url(#meshL)"/>
+
+  <!-- Clean Minimalist Code Window -->
+  <g filter="url(#dropL)">
+    <rect x="34" y="34" width="392" height="232" rx="18" fill="url(#winBgL)" stroke="#E2E8F0" stroke-width="1.4"/>
+    <circle cx="58" cy="58" r="4.5" fill="#F87171"/>
+    <circle cx="74" cy="58" r="4.5" fill="#FBBF24"/>
+    <circle cx="90" cy="58" r="4.5" fill="#34D399"/>
+    <text x="114" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#64748B">haiyingshi.config.ts</text>
+    <line x1="34" y1="78" x2="426" y2="78" stroke="#F1F5F9" stroke-width="1.2"/>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">
+      <text x="54" y="108" fill="#CBD5E1">1</text>
+      <text x="76" y="108" fill="#2563EB" font-weight="600">export default</text>
+      <text x="190" y="108" fill="#0F172A">{</text>
+
+      <text x="54" y="136" fill="#CBD5E1">2</text>
+      <text x="94" y="136" fill="#64748B">frontend:</text>
+      <text x="172" y="136" fill="#0891B2">['Vue 3', 'TypeScript', 'Vite']</text>
+      <text x="404" y="136" fill="#94A3B8">,</text>
+
+      <text x="54" y="164" fill="#CBD5E1">3</text>
+      <text x="94" y="164" fill="#64748B">tooling:</text>
+      <text x="164" y="164" fill="#4F46E5">['AI Agent', 'MCP', 'SSE']</text>
+      <text x="362" y="164" fill="#94A3B8">,</text>
+
+      <text x="54" y="192" fill="#CBD5E1">4</text>
+      <text x="94" y="192" fill="#64748B">deploy:</text>
+      <text x="156" y="192" fill="#059669">['GitHub Pages', 'Docker']</text>
+
+      <text x="54" y="220" fill="#CBD5E1">5</text>
+      <text x="76" y="220" fill="#0F172A">}</text>
+    </g>
+
+    <line x1="54" y1="238" x2="406" y2="238" stroke="#F1F5F9" stroke-width="1"/>
+    <text x="54" y="254" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">haiyingshi.github.io</text>
+    <text x="336" y="254" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#10B981">● VitePress</text>
+  </g>
+</svg>

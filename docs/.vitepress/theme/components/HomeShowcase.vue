@@ -9,7 +9,7 @@ const totalPosts = computed(() => posts.length)
 
 <template>
   <div class="home-showcase">
-    <!-- Three Bespoke Focus Pillar Cards -->
+    <!-- Focus Pillars -->
     <section class="pillars-grid">
       <div class="pillar-card">
         <div class="pillar-icon blue">
@@ -18,9 +18,9 @@ const totalPosts = computed(() => posts.length)
             <polyline points="8 6 2 12 8 18" />
           </svg>
         </div>
-        <h3 class="pillar-title">前端工程与可观测性</h3>
+        <h3 class="pillar-title">前端工程与监控</h3>
         <p class="pillar-desc">
-          围绕 Vue 3、TypeScript 工程化、前端异常监控与运行时防护，沉淀可直接落地的架构设计与性能实践。
+          围绕 Vue 3、TypeScript 工程化、前端异常监控与页面防护，记录真实项目里的实践与踩坑。
         </p>
       </div>
 
@@ -30,9 +30,9 @@ const totalPosts = computed(() => posts.length)
             <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
           </svg>
         </div>
-        <h3 class="pillar-title">AI Agent 与研发提效</h3>
+        <h3 class="pillar-title">AI 工具与工作流</h3>
         <p class="pillar-desc">
-          深入探索 Coding Agent、SSE 流式交互状态机与 Hermes Agent 工作流，把 AI 真正嵌入开发与发布链路。
+          分享 Coding Agent、流式交互实现、DeepSeek / Codex 开源工具选型与日常提效实践。
         </p>
       </div>
 
@@ -47,31 +47,27 @@ const totalPosts = computed(() => posts.length)
         </div>
         <h3 class="pillar-title">轻量个人基础设施</h3>
         <p class="pillar-desc">
-          GitHub + VitePress + 腾讯云轻量服务器，用极简配置打通自动构建、RSS 同步、容器托管与服务监控闭环。
+          GitHub + VitePress + 腾讯云轻量服务器，用简单够用的配置跑通博客发布、RSS 同步与容器运维。
         </p>
       </div>
     </section>
 
-    <!-- Editorial Latest Writing -->
+    <!-- Latest Writing -->
     <section class="showcase-block">
       <div class="section-head">
-        <div>
-          <span class="section-eyebrow">LATEST WRITING</span>
-          <h2 class="section-title">最新技术文章</h2>
-        </div>
+        <h2 class="section-title">最新文章</h2>
         <a href="/posts/" class="section-more">
-          <span>浏览全部 {{ totalPosts }} 篇文章</span>
+          <span>查看全部 {{ totalPosts }} 篇</span>
           <span class="arrow">→</span>
         </a>
       </div>
 
-      <!-- Spotlight Card -->
+      <!-- Latest Featured Post -->
       <a v-if="spotlightPost" :href="spotlightPost.url" class="spotlight-card">
-        <div class="spotlight-accent" aria-hidden="true" />
         <div class="spotlight-body">
           <div class="spotlight-top">
             <div class="meta-line">
-              <span class="badge-new">最新精选</span>
+              <span class="badge-new">最新</span>
               <span>{{ spotlightPost.date }}</span>
               <span class="dot">·</span>
               <span>约 {{ spotlightPost.readingTime }} 分钟阅读</span>
@@ -119,42 +115,32 @@ const totalPosts = computed(() => posts.length)
       </div>
     </section>
 
-    <!-- Engineering Architecture Strip -->
+    <!-- Site Workflow Strip -->
     <section class="showcase-block">
       <div class="arch-banner">
         <div class="arch-copy">
-          <span class="section-eyebrow">PERSONAL ARCHITECTURE</span>
-          <h2 class="arch-title">让写作、开源与个人服务自然形成闭环</h2>
+          <h2 class="arch-title">博客与个人项目如何维护</h2>
           <p class="arch-desc">
-            本地用 VitePress 专注输出与验证，推送后由 GitHub Actions 自动发布至 GitHub Pages 并同步更新个人主页，同时保留腾讯云轻量服务器与 Hermes Agent 扩展能力。
+            文章全部使用 Markdown 写在本地，推送后由 GitHub Actions 自动构建上线并生成 RSS，同时同步到 GitHub 个人主页，后续也可一键切换至腾讯云轻量服务器托管。
           </p>
           <div class="arch-actions">
-            <a href="/projects/" class="arch-btn primary">浏览项目体系 →</a>
-            <a href="/about/" class="arch-btn">关于 Haiyingshi</a>
+            <a href="/projects/" class="arch-btn primary">查看项目列表 →</a>
+            <a href="/about/" class="arch-btn">关于我</a>
             <a href="/rss.xml" target="_blank" rel="noreferrer" class="arch-btn">RSS 订阅</a>
           </div>
         </div>
         <div class="arch-nodes">
           <div class="arch-node">
-            <div class="node-step">01</div>
-            <div>
-              <div class="node-name">Write &amp; Build</div>
-              <div class="node-sub">VitePress · Markdown · RSS / Sitemap</div>
-            </div>
+            <div class="node-name">本地写作与预览</div>
+            <div class="node-sub">VitePress · Markdown · 自动生成 RSS 与站点地图</div>
           </div>
           <div class="arch-node">
-            <div class="node-step">02</div>
-            <div>
-              <div class="node-name">CI/CD &amp; Profile Sync</div>
-              <div class="node-sub">GitHub Pages · Auto Profile Showcase</div>
-            </div>
+            <div class="node-name">自动部署与主页同步</div>
+            <div class="node-sub">GitHub Pages 发布 · GitHub 主页文章列表同步</div>
           </div>
           <div class="arch-node">
-            <div class="node-step">03</div>
-            <div>
-              <div class="node-name">Cloud &amp; Agent Ops</div>
-              <div class="node-sub">Tencent 4C4G · Docker · Caddy · Hermes</div>
-            </div>
+            <div class="node-name">轻量服务器扩展</div>
+            <div class="node-sub">腾讯云 4C4G · Docker · Caddy · Hermes Agent</div>
           </div>
         </div>
       </div>
@@ -183,7 +169,6 @@ const totalPosts = computed(() => posts.length)
   }
 }
 
-/* Focus Pillar Cards */
 .pillars-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -199,7 +184,7 @@ const totalPosts = computed(() => posts.length)
 .pillar-card {
   position: relative;
   padding: 1.65rem;
-  border-radius: 20px;
+  border-radius: 18px;
   border: 1px solid var(--hai-card-border);
   background: var(--hai-card-bg);
   box-shadow: var(--hai-card-inset), var(--hai-card-shadow);
@@ -208,51 +193,31 @@ const totalPosts = computed(() => posts.length)
 }
 
 .pillar-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: var(--hai-card-border-hover);
   box-shadow: var(--hai-card-inset), var(--hai-card-hover-shadow);
 }
 
 .pillar-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
   display: grid;
   place-items: center;
-  margin-bottom: 1.1rem;
+  margin-bottom: 1rem;
 }
 
-.pillar-icon.blue {
-  background: rgba(37, 99, 235, 0.11);
-  color: #2563eb;
-}
-.dark .pillar-icon.blue {
-  background: rgba(59, 130, 246, 0.18);
-  color: #60a5fa;
-}
-
-.pillar-icon.indigo {
-  background: rgba(99, 102, 241, 0.11);
-  color: #4f46e5;
-}
-.dark .pillar-icon.indigo {
-  background: rgba(129, 140, 248, 0.18);
-  color: #a5b4fc;
-}
-
-.pillar-icon.cyan {
-  background: rgba(6, 182, 212, 0.12);
-  color: #0891b2;
-}
-.dark .pillar-icon.cyan {
-  background: rgba(34, 211, 238, 0.16);
-  color: #22d3ee;
-}
+.pillar-icon.blue { background: rgba(37, 99, 235, 0.10); color: #2563eb; }
+.dark .pillar-icon.blue { background: rgba(59, 130, 246, 0.18); color: #60a5fa; }
+.pillar-icon.indigo { background: rgba(99, 102, 241, 0.10); color: #4f46e5; }
+.dark .pillar-icon.indigo { background: rgba(129, 140, 248, 0.18); color: #a5b4fc; }
+.pillar-icon.cyan { background: rgba(6, 182, 212, 0.11); color: #0891b2; }
+.dark .pillar-icon.cyan { background: rgba(34, 211, 238, 0.16); color: #22d3ee; }
 
 .pillar-title {
-  margin: 0 0 0.55rem;
-  font-size: 1.06rem;
-  font-weight: 750;
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
   letter-spacing: -0.015em;
   color: var(--vp-c-text-1);
 }
@@ -264,32 +229,22 @@ const totalPosts = computed(() => posts.length)
   color: var(--vp-c-text-2);
 }
 
-/* Section Headers */
 .showcase-block {
-  margin-top: 4.25rem;
+  margin-top: 4rem;
 }
 
 .section-head {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1rem;
-  margin-bottom: 1.6rem;
-}
-
-.section-eyebrow {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--vp-c-brand-1);
-  margin-bottom: 0.35rem;
+  margin-bottom: 1.45rem;
 }
 
 .section-title {
   margin: 0;
-  font-size: clamp(1.45rem, 2.5vw, 1.75rem);
+  font-size: clamp(1.4rem, 2.4vw, 1.65rem);
   font-weight: 800;
   letter-spacing: -0.025em;
   color: var(--vp-c-text-1);
@@ -298,52 +253,41 @@ const totalPosts = computed(() => posts.length)
 .section-more {
   display: inline-flex;
   align-items: center;
-  gap: 0.38rem;
-  font-size: 0.88rem;
+  gap: 0.35rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--vp-c-brand-1);
   text-decoration: none;
-  padding: 0.45rem 0.95rem;
+  padding: 0.42rem 0.9rem;
   border-radius: 999px;
   background: var(--vp-c-brand-soft);
-  border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 20%, transparent);
-  transition: transform 0.2s var(--hai-ease), background-color 0.2s ease;
+  border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 18%, transparent);
+  transition: transform 0.2s var(--hai-ease);
 }
 
 .section-more:hover {
   transform: translateX(3px);
 }
 
-/* Spotlight Card */
 .spotlight-card {
-  position: relative;
   display: block;
-  overflow: hidden;
-  border-radius: 22px;
-  border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 26%, var(--hai-card-border));
-  background:
-    radial-gradient(circle at 92% 10%, color-mix(in srgb, var(--vp-c-brand-1) 14%, transparent), transparent 52%),
-    var(--hai-card-bg);
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 24%, var(--hai-card-border));
+  background: var(--hai-card-bg);
   box-shadow: var(--hai-card-inset), var(--hai-card-shadow);
   text-decoration: none !important;
-  margin-bottom: 1.3rem;
+  margin-bottom: 1.25rem;
   transition: transform 0.3s var(--hai-ease), border-color 0.25s ease, box-shadow 0.3s var(--hai-ease);
 }
 
 .spotlight-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: var(--vp-c-brand-1);
   box-shadow: var(--hai-card-inset), var(--hai-card-hover-shadow);
 }
 
-.spotlight-accent {
-  height: 3px;
-  width: 100%;
-  background: linear-gradient(90deg, #2563eb 0%, #6366f1 50%, #06b6d4 100%);
-}
-
 .spotlight-body {
-  padding: 1.85rem 2rem;
+  padding: 1.8rem 2rem;
 }
 
 .spotlight-top {
@@ -352,7 +296,7 @@ const totalPosts = computed(() => posts.length)
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.85rem;
 }
 
 .meta-line {
@@ -365,12 +309,11 @@ const totalPosts = computed(() => posts.length)
 }
 
 .badge-new {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  padding: 0.16rem 0.62rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.14rem 0.56rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, #2563eb, #06b6d4);
+  background: var(--vp-c-brand-1);
   color: #fff;
 }
 
@@ -381,27 +324,26 @@ const totalPosts = computed(() => posts.length)
 }
 
 .spotlight-title {
-  margin: 0 0 0.7rem;
-  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
-  font-weight: 800;
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.22rem, 2.1vw, 1.48rem);
+  font-weight: 750;
   line-height: 1.38;
   letter-spacing: -0.02em;
   color: var(--vp-c-text-1);
 }
 
 .spotlight-desc {
-  margin: 0 0 1.25rem;
-  font-size: 0.95rem;
-  line-height: 1.75;
+  margin: 0 0 1.2rem;
+  font-size: 0.94rem;
+  line-height: 1.74;
   color: var(--vp-c-text-2);
   max-width: 780px;
 }
 
-/* Recent Grid */
 .recent-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
+  gap: 1.2rem;
 }
 
 @media (min-width: 768px) {
@@ -413,8 +355,8 @@ const totalPosts = computed(() => posts.length)
 .recent-card {
   display: flex;
   flex-direction: column;
-  padding: 1.55rem 1.7rem;
-  border-radius: 20px;
+  padding: 1.5rem 1.65rem;
+  border-radius: 18px;
   border: 1px solid var(--hai-card-border);
   background: var(--hai-card-bg);
   box-shadow: var(--hai-card-inset), var(--hai-card-shadow);
@@ -423,7 +365,7 @@ const totalPosts = computed(() => posts.length)
 }
 
 .recent-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: var(--hai-card-border-hover);
   box-shadow: var(--hai-card-inset), var(--hai-card-hover-shadow);
 }
@@ -433,7 +375,7 @@ const totalPosts = computed(() => posts.length)
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.72rem;
 }
 
 .dot {
@@ -447,20 +389,20 @@ const totalPosts = computed(() => posts.length)
 
 .recent-card:hover .card-arrow {
   color: var(--vp-c-brand-1);
-  transform: translate(3px, -3px);
+  transform: translate(2px, -2px);
 }
 
 .recent-title {
   margin: 0 0 0.55rem;
-  font-size: 1.1rem;
-  font-weight: 750;
+  font-size: 1.08rem;
+  font-weight: 700;
   line-height: 1.46;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.012em;
   color: var(--vp-c-text-1);
 }
 
 .recent-desc {
-  margin: 0 0 1.2rem;
+  margin: 0 0 1.15rem;
   font-size: 0.9rem;
   line-height: 1.7;
   color: var(--vp-c-text-2);
@@ -470,51 +412,48 @@ const totalPosts = computed(() => posts.length)
 .tag-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.42rem;
+  gap: 0.4rem;
 }
 
 .tag-pill {
   font-size: 0.76rem;
   font-weight: 500;
-  padding: 0.18rem 0.62rem;
+  padding: 0.16rem 0.6rem;
   border-radius: 999px;
   background: var(--vp-c-brand-soft);
   color: var(--vp-c-brand-1);
 }
 
-/* Architecture Banner */
 .arch-banner {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
-  padding: 2.1rem;
-  border-radius: 24px;
+  padding: 2rem;
+  border-radius: 22px;
   border: 1px solid var(--hai-card-border);
-  background:
-    radial-gradient(circle at top right, color-mix(in srgb, var(--vp-c-brand-1) 13%, transparent), transparent 55%),
-    var(--hai-card-bg);
+  background: var(--hai-card-bg);
   box-shadow: var(--hai-card-inset), var(--hai-card-shadow);
 }
 
 @media (min-width: 880px) {
   .arch-banner {
-    grid-template-columns: 1.25fr 1fr;
+    grid-template-columns: 1.2fr 1fr;
     align-items: center;
-    padding: 2.5rem 2.75rem;
+    padding: 2.35rem 2.6rem;
   }
 }
 
 .arch-title {
-  margin: 0 0 0.75rem;
-  font-size: clamp(1.35rem, 2.3vw, 1.6rem);
-  font-weight: 800;
+  margin: 0 0 0.7rem;
+  font-size: clamp(1.3rem, 2.2vw, 1.52rem);
+  font-weight: 750;
   line-height: 1.32;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--vp-c-text-1);
 }
 
 .arch-desc {
-  margin: 0 0 1.45rem;
+  margin: 0 0 1.4rem;
   font-size: 0.93rem;
   line-height: 1.78;
   color: var(--vp-c-text-2);
@@ -529,7 +468,7 @@ const totalPosts = computed(() => posts.length)
 .arch-btn {
   display: inline-flex;
   align-items: center;
-  padding: 0.54rem 1.15rem;
+  padding: 0.52rem 1.1rem;
   border-radius: 999px;
   font-size: 0.86rem;
   font-weight: 600;
@@ -537,71 +476,50 @@ const totalPosts = computed(() => posts.length)
   border: 1px solid var(--hai-card-border);
   background: var(--hai-card-solid);
   color: var(--vp-c-text-1);
-  transition: transform 0.25s var(--hai-ease), border-color 0.2s ease, box-shadow 0.25s ease, color 0.2s ease;
+  transition: transform 0.25s var(--hai-ease), border-color 0.2s ease, color 0.2s ease;
 }
 
 .arch-btn:hover {
   border-color: var(--vp-c-brand-1);
   color: var(--vp-c-brand-1);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .arch-btn.primary {
-  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 52%, #06b6d4 100%);
+  background: #2563eb;
+  background-image: linear-gradient(135deg, #2563eb 0%, #3b82f6 52%, #06b6d4 100%);
   border-color: transparent;
   color: #fff;
-  box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.36);
+  box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.34);
 }
 
 .arch-btn.primary:hover {
   color: #fff;
-  box-shadow: 0 12px 26px -6px rgba(37, 99, 235, 0.48);
+  box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.46);
 }
 
 .arch-nodes {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.8rem;
 }
 
 .arch-node {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.2rem;
-  border-radius: 16px;
+  padding: 0.95rem 1.2rem;
+  border-radius: 14px;
   border: 1px solid var(--hai-card-border);
   background: var(--hai-card-solid);
-  transition: transform 0.25s var(--hai-ease), border-color 0.2s ease;
-}
-
-.arch-node:hover {
-  transform: translateX(4px);
-  border-color: var(--hai-card-border-hover);
-}
-
-.node-step {
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
-  display: grid;
-  place-items: center;
-  font-size: 0.8rem;
-  font-weight: 800;
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
 }
 
 .node-name {
-  font-size: 0.94rem;
+  font-size: 0.93rem;
   font-weight: 700;
   color: var(--vp-c-text-1);
 }
 
 .node-sub {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--vp-c-text-2);
-  margin-top: 0.12rem;
+  margin-top: 0.2rem;
 }
 </style>

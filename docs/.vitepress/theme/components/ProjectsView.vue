@@ -114,10 +114,9 @@ const labProjects = projects.filter((p) => p.category === 'lab')
   <div class="hai-page-shell">
     <div class="projects-page hai-section">
       <header class="page-hero">
-        <span class="eyebrow">PROJECTS &amp; SYSTEMS</span>
         <h1 class="page-title">项目展示</h1>
         <p class="page-subtitle">
-          这里汇总正在运行中的个人基础设施体系，以及持续打磨中的前端工程与 AI 工具实验。用「开源代码 ⇄ 在线演示 ⇄ 技术复盘」构建长期可复用的作品集。
+          整理目前在维护的个人站点与工具项目，以及仍在打磨中的前端和 AI 方向实验。
         </p>
       </header>
 
@@ -249,16 +248,7 @@ const labProjects = projects.filter((p) => p.category === 'lab')
 
 <style scoped>
 .page-hero {
-  margin-bottom: 2.75rem;
-}
-
-.eyebrow {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--vp-c-brand-1);
-  margin-bottom: 0.45rem;
+  margin-bottom: 2.5rem;
 }
 
 .page-title {

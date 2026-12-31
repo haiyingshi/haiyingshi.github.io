@@ -3,35 +3,32 @@ const stackGroups = [
   {
     title: '前端工程与框架',
     accent: 'blue',
-    items: ['JavaScript', 'TypeScript', 'Vue 3', 'Vite', 'VitePress', 'Frontend Monitoring', 'Web Performance']
+    items: ['JavaScript', 'TypeScript', 'Vue 3', 'Vite', 'VitePress', '前端监控', '性能优化']
   },
   {
-    title: 'AI 与自动化工作流',
+    title: 'AI 工具与工作流',
     accent: 'indigo',
-    items: ['Coding Agent', 'Hermes Agent', 'SSE Streaming UI', 'Tool Calling', 'Prompt Engineering', 'MCP / Skills']
+    items: ['Coding Agent', 'Hermes Agent', 'SSE 流式交互', 'Tool Calling', 'MCP / Skills']
   },
   {
-    title: '基础设施与运维',
+    title: '服务器与自动化',
     accent: 'cyan',
-    items: ['GitHub Actions', 'Docker Compose', 'Caddy', 'Tencent Cloud', 'RSS Automation', 'Linux Ops']
+    items: ['GitHub Actions', 'Docker Compose', 'Caddy', '腾讯云轻量服务器', 'Linux']
   }
 ]
 
 const pillars = [
   {
-    step: '01',
-    title: '前端架构与可观测性',
-    desc: '深入 Vue 3 响应式边界、工程化治理、前端防护与用户行为监控，把隐性坑点整理为可落地的检查清单。'
+    title: '前端架构与监控',
+    desc: '关注 Vue 3 性能边界、工程化治理、前端防护与用户行为监控，把隐性坑点整理成可落地的排查经验。'
   },
   {
-    step: '02',
-    title: 'AI Agent 工程落地',
-    desc: '不只停留在对话框问答，而是把 Coding Agent、Hermes Agent 与研发规范、流式交互和自动发布串成稳定闭环。'
+    title: 'AI 工具落地实践',
+    desc: '探索 Coding Agent、流式交互状态机与个人自动化脚本，让 AI 工具真正融入日常开发与发布流程。'
   },
   {
-    step: '03',
-    title: '极简个人基础设施',
-    desc: '用 GitHub + VitePress + 腾讯云轻量服务器搭出低成本、高可控、自动化运行的个人知识与演示阵地。'
+    title: '个人站点与运维',
+    desc: '用 GitHub、VitePress 和腾讯云轻量服务器搭一套简单、稳定、好维护的个人博客与实验环境。'
   }
 ]
 </script>
@@ -45,13 +42,9 @@ const pillars = [
           <img src="/logo.svg" alt="Haiyingshi" width="76" height="76" />
         </div>
         <div class="profile-body">
-          <div class="status-badge">
-            <span class="pulse-dot" />
-            <span>Frontend Engineering · AI Agent Workflows</span>
-          </div>
           <h1 class="profile-name">你好，我是 Haiyingshi</h1>
           <p class="profile-bio">
-            一名关注 <strong>前端工程化、Vue 3 / JavaScript、前端可观测性与 AI 工具实践</strong> 的开发者。习惯把真实项目里踩过的坑、跑通的自动化流程沉淀成可复用的文章与工具。
+            一名关注 <strong>前端工程化、Vue 3 / JavaScript、前端监控与 AI 工具实践</strong> 的开发者。平时喜欢把真实项目里踩过的坑、跑通的流程整理成文章和趁手的小工具。
           </p>
           <div class="profile-actions">
             <a href="https://github.com/haiyingshi" target="_blank" rel="noreferrer" class="p-btn primary">
@@ -66,21 +59,18 @@ const pillars = [
 
       <!-- Focus Pillars -->
       <section class="about-block">
-        <span class="eyebrow">WHAT I WRITE &amp; BUILD</span>
-        <h2 class="block-title">这个博客长期记录什么</h2>
+        <h2 class="block-title">这个博客记录什么</h2>
         <div class="pillars-grid">
-          <div v-for="item in pillars" :key="item.step" class="pillar-card">
-            <span class="pillar-step">{{ item.step }}</span>
+          <div v-for="item in pillars" :key="item.title" class="pillar-card">
             <h3 class="pillar-title">{{ item.title }}</h3>
             <p class="pillar-desc">{{ item.desc }}</p>
           </div>
         </div>
       </section>
 
-      <!-- Tech Stack Matrix -->
+      <!-- Tech Stack -->
       <section class="about-block">
-        <span class="eyebrow">TECH STACK</span>
-        <h2 class="block-title">常用技术与工具矩阵</h2>
+        <h2 class="block-title">常用技术栈</h2>
         <div class="stack-grid">
           <div v-for="group in stackGroups" :key="group.title" class="stack-card">
             <div class="stack-head">
@@ -94,10 +84,9 @@ const pillars = [
         </div>
       </section>
 
-      <!-- Connect Cards -->
+      <!-- Connect -->
       <section class="about-block">
-        <span class="eyebrow">CONNECT &amp; SUBSCRIBE</span>
-        <h2 class="block-title">联系与订阅方式</h2>
+        <h2 class="block-title">联系与订阅</h2>
         <div class="connect-grid">
           <a href="https://github.com/haiyingshi" target="_blank" rel="noreferrer" class="connect-card">
             <div class="connect-top">
@@ -105,15 +94,15 @@ const pillars = [
               <span class="connect-arrow">↗</span>
             </div>
             <div class="connect-value">github.com/haiyingshi</div>
-            <p class="connect-desc">查看开源项目、主页动态或通过 Issue 交流技术问题。</p>
+            <p class="connect-desc">查看项目代码、近期动态，或通过 Issue 交流技术问题。</p>
           </a>
           <a href="/rss.xml" target="_blank" rel="noreferrer" class="connect-card">
             <div class="connect-top">
-              <div class="connect-label">RSS Feed</div>
+              <div class="connect-label">RSS 订阅</div>
               <span class="connect-arrow">↗</span>
             </div>
             <div class="connect-value">haiyingshi.github.io/rss.xml</div>
-            <p class="connect-desc">支持主流 RSS 阅读器，新文章上线后第一时间获取全文推送。</p>
+            <p class="connect-desc">支持主流 RSS 阅读器，新文章发布后自动获取更新。</p>
           </a>
         </div>
       </section>
@@ -125,31 +114,29 @@ const pillars = [
 .profile-card {
   display: flex;
   flex-direction: column;
-  gap: 1.65rem;
-  padding: 2.15rem;
-  border-radius: 24px;
+  gap: 1.5rem;
+  padding: 2rem;
+  border-radius: 22px;
   border: 1px solid var(--hai-card-border);
-  background:
-    radial-gradient(circle at top right, color-mix(in srgb, var(--vp-c-brand-1) 15%, transparent), transparent 55%),
-    var(--hai-card-bg);
+  background: var(--hai-card-bg);
   box-shadow: var(--hai-card-inset), var(--hai-card-shadow);
-  margin-bottom: 3.25rem;
+  margin-bottom: 3rem;
 }
 
 @media (min-width: 720px) {
   .profile-card {
     flex-direction: row;
     align-items: center;
-    padding: 2.65rem;
-    gap: 2.35rem;
+    padding: 2.5rem;
+    gap: 2.25rem;
   }
 }
 
 .profile-avatar {
   flex-shrink: 0;
-  width: 92px;
-  height: 92px;
-  border-radius: 24px;
+  width: 88px;
+  height: 88px;
+  border-radius: 22px;
   display: grid;
   place-items: center;
   background: var(--hai-card-solid);
@@ -157,37 +144,17 @@ const pillars = [
   box-shadow: var(--hai-card-shadow);
 }
 
-.status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.48rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 0.26rem 0.78rem;
-  border-radius: 999px;
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-  margin-bottom: 0.8rem;
-}
-
-.pulse-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #10b981;
-}
-
 .profile-name {
   margin: 0 0 0.65rem;
-  font-size: clamp(1.85rem, 3.2vw, 2.4rem);
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
   font-weight: 800;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   color: var(--vp-c-text-1);
   line-height: 1.2;
 }
 
 .profile-bio {
-  margin: 0 0 1.45rem;
+  margin: 0 0 1.4rem;
   font-size: 0.96rem;
   line-height: 1.78;
   color: var(--vp-c-text-2);
@@ -207,7 +174,7 @@ const pillars = [
 .p-btn {
   display: inline-flex;
   align-items: center;
-  padding: 0.5rem 1.1rem;
+  padding: 0.48rem 1.08rem;
   border-radius: 999px;
   font-size: 0.85rem;
   font-weight: 600;
@@ -215,45 +182,37 @@ const pillars = [
   border: 1px solid var(--hai-card-border);
   background: var(--hai-card-solid);
   color: var(--vp-c-text-1);
-  transition: transform 0.25s var(--hai-ease), border-color 0.2s ease, color 0.2s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s var(--hai-ease), border-color 0.2s ease, color 0.2s ease;
 }
 
 .p-btn:hover {
   border-color: var(--vp-c-brand-1);
   color: var(--vp-c-brand-1);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .p-btn.primary {
-  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 52%, #06b6d4 100%);
+  background: #2563eb;
+  background-image: linear-gradient(135deg, #2563eb 0%, #3b82f6 52%, #06b6d4 100%);
   border-color: transparent;
   color: #fff;
-  box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.36);
+  box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.34);
 }
 
 .p-btn.primary:hover {
   color: #fff;
-  box-shadow: 0 12px 26px -6px rgba(37, 99, 235, 0.48);
+  box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.46);
 }
 
 .about-block {
-  margin-bottom: 3.25rem;
-}
-
-.eyebrow {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--vp-c-brand-1);
-  margin-bottom: 0.35rem;
+  margin-bottom: 3rem;
 }
 
 .block-title {
-  margin: 0 0 1.35rem;
-  font-size: 1.45rem;
+  margin: 0 0 1.25rem;
+  font-size: 1.4rem;
   font-weight: 800;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--vp-c-text-1);
 }
 
@@ -261,7 +220,7 @@ const pillars = [
 .stack-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
+  gap: 1.2rem;
 }
 
 @media (min-width: 820px) {
@@ -273,8 +232,8 @@ const pillars = [
 
 .pillar-card,
 .stack-card {
-  padding: 1.6rem;
-  border-radius: 20px;
+  padding: 1.55rem;
+  border-radius: 18px;
   border: 1px solid var(--hai-card-border);
   background: var(--hai-card-bg);
   box-shadow: var(--hai-card-inset), var(--hai-card-shadow);
@@ -288,29 +247,16 @@ const pillars = [
   box-shadow: var(--hai-card-inset), var(--hai-card-hover-shadow);
 }
 
-.pillar-step {
-  display: inline-grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  font-size: 0.78rem;
-  font-weight: 800;
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-  margin-bottom: 0.9rem;
-}
-
 .pillar-title,
 .stack-title {
   margin: 0;
-  font-size: 1.06rem;
-  font-weight: 750;
+  font-size: 1.05rem;
+  font-weight: 700;
   color: var(--vp-c-text-1);
 }
 
 .pillar-title {
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.5rem;
 }
 
 .pillar-desc {
@@ -324,12 +270,12 @@ const pillars = [
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  margin-bottom: 0.95rem;
+  margin-bottom: 0.9rem;
 }
 
 .stack-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
 }
 
@@ -346,7 +292,7 @@ const pillars = [
 .stack-pill {
   font-size: 0.8rem;
   font-weight: 500;
-  padding: 0.28rem 0.7rem;
+  padding: 0.26rem 0.68rem;
   border-radius: 8px;
   background: var(--vp-c-bg-soft);
   border: 1px solid var(--vp-c-divider);
@@ -356,7 +302,7 @@ const pillars = [
 .connect-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
+  gap: 1.2rem;
 }
 
 @media (min-width: 720px) {
@@ -367,8 +313,8 @@ const pillars = [
 
 .connect-card {
   display: block;
-  padding: 1.65rem 1.8rem;
-  border-radius: 20px;
+  padding: 1.6rem 1.75rem;
+  border-radius: 18px;
   border: 1px solid var(--hai-card-border);
   background: var(--hai-card-bg);
   box-shadow: var(--hai-card-inset), var(--hai-card-shadow);
@@ -377,7 +323,7 @@ const pillars = [
 }
 
 .connect-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: var(--hai-card-border-hover);
   box-shadow: var(--hai-card-inset), var(--hai-card-hover-shadow);
 }
@@ -386,14 +332,12 @@ const pillars = [
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.38rem;
 }
 
 .connect-label {
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: var(--vp-c-brand-1);
 }
 
@@ -404,14 +348,14 @@ const pillars = [
 
 .connect-card:hover .connect-arrow {
   color: var(--vp-c-brand-1);
-  transform: translate(3px, -3px);
+  transform: translate(2px, -2px);
 }
 
 .connect-value {
-  font-size: 1.12rem;
-  font-weight: 750;
+  font-size: 1.1rem;
+  font-weight: 700;
   color: var(--vp-c-text-1);
-  margin-bottom: 0.42rem;
+  margin-bottom: 0.4rem;
 }
 
 .connect-desc {
