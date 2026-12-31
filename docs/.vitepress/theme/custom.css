@@ -23,8 +23,8 @@
 
   --vp-button-brand-border: transparent;
   --vp-button-brand-text: #ffffff;
-  --vp-button-brand-bg: linear-gradient(135deg, #2563eb 0%, #3b82f6 52%, #06b6d4 100%);
-  --vp-button-brand-hover-bg: linear-gradient(135deg, #1d4ed8 0%, #2563eb 52%, #0891b2 100%);
+  --vp-button-brand-bg: #2563eb;
+  --vp-button-brand-hover-bg: #1d4ed8;
   --vp-button-brand-active-bg: #1e40af;
 
   --hai-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -58,8 +58,8 @@
   --vp-home-hero-image-background-image: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.34) 0%, rgba(99, 102, 241, 0.20) 40%, rgba(34, 211, 238, 0.16) 64%, transparent 78%);
   --vp-home-hero-image-filter: blur(60px);
 
-  --vp-button-brand-bg: linear-gradient(135deg, #3b82f6 0%, #6366f1 55%, #06b6d4 100%);
-  --vp-button-brand-hover-bg: linear-gradient(135deg, #60a5fa 0%, #818cf8 55%, #22d3ee 100%);
+  --vp-button-brand-bg: #3b82f6;
+  --vp-button-brand-hover-bg: #60a5fa;
 
   --hai-card-bg: rgba(15, 23, 42, 0.72);
   --hai-card-solid: #101829;
@@ -175,17 +175,37 @@ html {
 }
 
 .VPHero .VPButton.brand {
+  background-color: #2563eb !important;
+  background-image: linear-gradient(135deg, #2563eb 0%, #3b82f6 52%, #06b6d4 100%) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
   box-shadow: 0 10px 24px -6px rgba(37, 99, 235, 0.42);
 }
 
 .VPHero .VPButton.brand:hover {
   transform: translateY(-2px);
+  background-color: #1d4ed8 !important;
+  background-image: linear-gradient(135deg, #1d4ed8 0%, #2563eb 52%, #0891b2 100%) !important;
+  color: #ffffff !important;
   box-shadow: 0 16px 32px -6px rgba(37, 99, 235, 0.52);
+}
+
+.dark .VPHero .VPButton.brand {
+  background-color: #3b82f6 !important;
+  background-image: linear-gradient(135deg, #3b82f6 0%, #6366f1 55%, #06b6d4 100%) !important;
+  color: #ffffff !important;
+}
+
+.dark .VPHero .VPButton.brand:hover {
+  background-color: #60a5fa !important;
+  background-image: linear-gradient(135deg, #60a5fa 0%, #818cf8 55%, #22d3ee 100%) !important;
+  color: #ffffff !important;
 }
 
 .VPHero .VPButton.alt {
   background: var(--hai-card-bg) !important;
   border: 1px solid var(--hai-card-border) !important;
+  color: var(--vp-c-text-1) !important;
   box-shadow: var(--hai-card-shadow);
 }
 

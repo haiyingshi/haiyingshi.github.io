@@ -6,8 +6,8 @@ hero:
   text: 前端工程 · AI 实践 · 轻量运维
   tagline: 记录真实工程落地、前端可观测性与 AI Agent 工作流，用简洁可靠的系统沉淀长期技术复利。
   image:
-    light: /hero-light.svg
-    dark: /hero-dark.svg
+    light: /hero-light-v2.svg
+    dark: /hero-dark-v2.svg
     alt: Haiyingshi Engineering & AI Lab
   actions:
     - theme: brand
