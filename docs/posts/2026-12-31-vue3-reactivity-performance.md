@@ -1,6 +1,6 @@
 ---
 title: Vue 3 响应式性能优化清单：从 shallowRef 到 computed 缓存的实战边界
-date: 2026-12-31
+date: 2026-12-31 11:28:00
 tags:
   - Vue 3
   - 前端工程化

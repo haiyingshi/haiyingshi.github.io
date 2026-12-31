@@ -1,6 +1,6 @@
 ---
 title: 把 4核4G 腾讯云 Hermes Agent 改造成个人 AI 运维中枢
-date: 2026-12-31
+date: 2026-12-31 10:25:00
 tags:
   - Hermes Agent
   - 腾讯云

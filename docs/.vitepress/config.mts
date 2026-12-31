@@ -41,8 +41,8 @@ export default defineConfig({
             { text: 'AI 前端应用提效实战：把需求拆解、组件生成、联调与 Review 串成闭环', link: '/posts/2026-12-31-ai-frontend-efficiency' },
             { text: 'AI 应用前端实战：从 SSE 流式渲染到 Tool Calling 状态机的工程拆解', link: '/posts/2026-12-31-ai-streaming-tool-calling-ui' },
             { text: 'Vue 3 响应式性能优化清单：从 shallowRef 到 computed 缓存的实战边界', link: '/posts/2026-12-31-vue3-reactivity-performance' },
-            { text: '用 VitePress + GitHub Actions + 腾讯云搭建个人技术体系', link: '/posts/2026-12-31-blog-architecture' },
-            { text: '把 4核4G 腾讯云 Hermes Agent 改造成个人 AI 运维中枢', link: '/posts/2026-12-31-hermes-agent-ops' }
+            { text: '把 4核4G 腾讯云 Hermes Agent 改造成个人 AI 运维中枢', link: '/posts/2026-12-31-hermes-agent-ops' },
+            { text: '用 VitePress + GitHub Actions + 腾讯云搭建个人技术体系', link: '/posts/2026-12-31-blog-architecture' }
           ]
         }
       ]
@@ -105,15 +105,26 @@ export default defineConfig({
       render: true
     }).load()
 
+    const parsePostTime = (raw: unknown): number => {
+      if (!raw) return 0
+      if (raw instanceof Date) return raw.getTime()
+      const text = String(raw).trim()
+      const normalized = /^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}(:\d{2})?$/.test(text)
+        ? `${text.replace(/\s+/, 'T')}+08:00`
+        : text
+      const ts = Date.parse(normalized)
+      return Number.isNaN(ts) ? 0 : ts
+    }
+
     const filtered = posts
       .filter((post) => post.url !== '/posts/' && post.frontmatter?.draft !== true)
       .sort((a, b) => {
-        const dateA = +new Date(a.frontmatter?.date || 0)
-        const dateB = +new Date(b.frontmatter?.date || 0)
-        return dateB - dateA
+        const diff = parsePostTime(b.frontmatter?.date) - parsePostTime(a.frontmatter?.date)
+        return diff !== 0 ? diff : b.url.localeCompare(a.url)
       })
 
     for (const { url, frontmatter, excerpt, html } of filtered) {
+      const ts = parsePostTime(frontmatter.date)
       feed.addItem({
         title: frontmatter.title || '未命名文章',
         id: `${SITE_URL}${url}`,
@@ -121,7 +132,7 @@ export default defineConfig({
         description: frontmatter.description || excerpt || '',
         content: html,
         author: [{ name: 'Haiyingshi', link: 'https://github.com/haiyingshi' }],
-        date: new Date(frontmatter.date || Date.now())
+        date: new Date(ts || Date.now())
       })
     }
 

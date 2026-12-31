@@ -1,6 +1,6 @@
 ---
 title: 用 VitePress + GitHub Actions + 腾讯云搭建个人技术体系
-date: 2026-12-31
+date: 2026-12-31 10:20:00
 tags:
   - 博客
   - GitHub Actions
@@ -38,7 +38,7 @@ GitHub 仓库 (haiyingshi/haiyingshi.github.io)
 ```markdown
 ---
 title: 文章标题
-date: 2026-12-31
+date: 2026-12-31 10:20:00
 tags: [前端, 工程化]
 description: 一句话摘要
 ---
