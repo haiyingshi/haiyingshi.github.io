@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bgArch" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="hdrBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="hdrIndigo" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1L10 5L0 9Z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1L10 5L0 9Z" fill="#34D399"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" rx="18" fill="url(#bgArch)" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Title Bar -->
+  <text x="36" y="42" font-family="ui-sans-serif, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#F8FAFC">Orca 多 Agent 并发编排与 Git Worktree 隔离架构</text>
+  <text x="36" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#94A3B8">Coordinator Run · Isolated Child Worktrees · Heterogeneous Workers · Verified Delivery</text>
+
+  <!-- Layer 1: Coordinator Plane -->
+  <rect x="36" y="84" width="888" height="106" rx="14" fill="#111C33" stroke="#1E3A8A" stroke-width="1.4"/>
+  <rect x="36" y="84" width="888" height="4" rx="2" fill="url(#hdrBlue)"/>
+  <text x="56" y="112" font-family="ui-sans-serif, 'PingFang SC', sans-serif" font-size="14" font-weight="700" fill="#93C5FD">控制面 · Coordinator &amp; Run 命名空间（orca orchestration）</text>
+
+  <g transform="translate(56, 126)">
+    <rect width="200" height="48" rx="10" fill="#0B1324" stroke="#2563EB" stroke-opacity="0.6"/>
+    <text x="14" y="21" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#60A5FA">Task DAG 调度器</text>
+    <text x="14" y="38" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#94A3B8">依赖拆解 · 状态流转 · 失败重试</text>
+
+    <rect x="216" y="0" width="206" height="48" rx="10" fill="#0B1324" stroke="#0891B2" stroke-opacity="0.6"/>
+    <text x="230" y="21" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#22D3EE">Priority Inbox 邮箱</text>
+    <text x="230" y="38" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#94A3B8">urgent / high / normal · 群组广播</text>
+
+    <rect x="438" y="0" width="200" height="48" rx="10" fill="#0B1324" stroke="#7C3AED" stroke-opacity="0.6"/>
+    <text x="452" y="21" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#C084FC">Decision Gate 决策门</text>
+    <text x="452" y="38" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#94A3B8">阻塞等待裁决 · 权限 approve/deny</text>
+
+    <rect x="654" y="0" width="194" height="48" rx="10" fill="#0B1324" stroke="#059669" stroke-opacity="0.6"/>
+    <text x="668" y="21" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#34D399">Dispatch 生命周期权威</text>
+    <text x="668" y="38" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#94A3B8">worker_done 结算 · 安全回收</text>
+  </g>
+
+  <!-- Dispatch Arrows -->
+  <line x1="184" y1="190" x2="184" y2="232" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrowCyan)"/>
+  <line x1="480" y1="190" x2="480" y2="232" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrowCyan)"/>
+  <line x1="776" y1="190" x2="776" y2="232" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrowCyan)"/>
+  <text x="194" y="216" font-family="ui-monospace, monospace" font-size="10.5" fill="#7DD3FC">worker-start (new-child)</text>
+  <text x="490" y="216" font-family="ui-monospace, monospace" font-size="10.5" fill="#7DD3FC">worker-start (new-child)</text>
+  <text x="786" y="216" font-family="ui-monospace, monospace" font-size="10.5" fill="#7DD3FC">worker-start (--on host)</text>
+
+  <!-- Layer 2: Isolated Worktree Execution Plane -->
+  <rect x="36" y="236" width="888" height="162" rx="14" fill="#0D1628" stroke="#1E293B" stroke-width="1.4"/>
+  <text x="56" y="262" font-family="ui-sans-serif, 'PingFang SC', sans-serif" font-size="14" font-weight="700" fill="#E2E8F0">执行面 · Git Worktree 物理隔离工作区（互不污染分支、依赖与端口）</text>
+
+  <!-- Worker 1 -->
+  <g transform="translate(56, 276)">
+    <rect width="268" height="106" rx="12" fill="#131F38" stroke="#3B82F6" stroke-width="1.3"/>
+    <rect x="14" y="12" width="66" height="20" rx="10" fill="#1D4ED8"/>
+    <text x="26" y="26" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">Claude</text>
+    <text x="90" y="26" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#F1F5F9">wt-api-refactor</text>
+    <text x="14" y="50" font-family="ui-sans-serif, sans-serif" font-size="11.5" fill="#CBD5E1">职责：后端接口与数据契约重构</text>
+    <text x="14" y="70" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">branch: feat/api-v2 · status: in-progress</text>
+    <text x="14" y="90" font-family="ui-monospace, monospace" font-size="10.5" fill="#34D399">self-check: vitest + tsc --noEmit</text>
+  </g>
+
+  <!-- Worker 2 -->
+  <g transform="translate(346, 276)">
+    <rect width="268" height="106" rx="12" fill="#131F38" stroke="#06B6D4" stroke-width="1.3"/>
+    <rect x="14" y="12" width="60" height="20" rx="10" fill="#0891B2"/>
+    <text x="26" y="26" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">Codex</text>
+    <text x="84" y="26" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#F1F5F9">wt-ui-checkout</text>
+    <text x="14" y="50" font-family="ui-sans-serif, sans-serif" font-size="11.5" fill="#CBD5E1">职责：前端交互改造 + 浏览器 QA</text>
+    <text x="14" y="70" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">branch: feat/ui · status: in-review</text>
+    <text x="14" y="90" font-family="ui-monospace, monospace" font-size="10.5" fill="#38BDF8">self-check: orca browser snapshot</text>
+  </g>
+
+  <!-- Worker 3 -->
+  <g transform="translate(636, 276)">
+    <rect width="268" height="106" rx="12" fill="#131F38" stroke="#8B5CF6" stroke-width="1.3"/>
+    <rect x="14" y="12" width="60" height="20" rx="10" fill="#6D28D9"/>
+    <text x="26" y="26" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">Codex</text>
+    <text x="84" y="26" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#F1F5F9">wt-diff-reviewer</text>
+    <text x="14" y="50" font-family="ui-sans-serif, sans-serif" font-size="11.5" fill="#CBD5E1">职责：独立交叉 Review 与安全审计</text>
+    <text x="14" y="70" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">effort: high · read-only audit</text>
+    <text x="14" y="90" font-family="ui-monospace, monospace" font-size="10.5" fill="#C084FC">report: worker_done + diff notes</text>
+  </g>
+
+  <!-- Arrows to Layer 3 -->
+  <line x1="184" y1="398" x2="184" y2="432" stroke="#34D399" stroke-width="1.8" marker-end="url(#arrowEmerald)"/>
+  <line x1="480" y1="398" x2="480" y2="432" stroke="#34D399" stroke-width="1.8" marker-end="url(#arrowEmerald)"/>
+  <line x1="776" y1="398" x2="776" y2="432" stroke="#34D399" stroke-width="1.8" marker-end="url(#arrowEmerald)"/>
+
+  <!-- Layer 3: Runtime Capabilities & Delivery -->
+  <rect x="36" y="436" width="888" height="76" rx="14" fill="#0E1B2A" stroke="#065F46" stroke-width="1.3"/>
+  <text x="56" y="462" font-family="ui-sans-serif, 'PingFang SC', sans-serif" font-size="13.5" font-weight="700" fill="#6EE7B7">基础设施与验收层 · Runtime Capabilities</text>
+  <g transform="translate(56, 474)" font-family="ui-monospace, monospace" font-size="11.5" fill="#CBD5E1">
+    <rect width="198" height="26" rx="6" fill="#09131F" stroke="#1E293B"/>
+    <text x="12" y="17">orca browser 渲染验收</text>
+
+    <rect x="212" width="198" height="26" rx="6" fill="#09131F" stroke="#1E293B"/>
+    <text x="224" y="17">Worktree Checkpoints</text>
+
+    <rect x="424" width="212" height="26" rx="6" fill="#09131F" stroke="#1E293B"/>
+    <text x="436" y="17">Remote Server 跨机联邦</text>
+
+    <rect x="650" width="198" height="26" rx="6" fill="#09131F" stroke="#1E293B"/>
+    <text x="662" y="17">Scheduled Automations</text>
+  </g>
+</svg>

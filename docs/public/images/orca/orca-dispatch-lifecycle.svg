@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" fill="none">
+  <defs>
+    <linearGradient id="bgLife" x1="0" y1="0" x2="960" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#60A5FA"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#FBBF24"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#34D399"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#F87171"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="400" rx="18" fill="url(#bgLife)" stroke="#1E293B" stroke-width="1.5"/>
+
+  <text x="36" y="40" font-family="ui-sans-serif, 'PingFang SC', sans-serif" font-size="18" font-weight="700" fill="#F8FAFC">Task / Dispatch 生命周期与三态资源边界（Settled / Ended / Destroyed）</text>
+  <text x="36" y="61" font-family="ui-monospace, monospace" font-size="11.5" fill="#94A3B8">State Machine · Decision Gate · Permission Escalation · Safe Teardown</text>
+
+  <!-- Main horizontal pipeline -->
+  <!-- Node 1: ready -->
+  <g transform="translate(36, 118)">
+    <rect width="128" height="68" rx="12" fill="#172554" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="16" y="28" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#93C5FD">ready</text>
+    <text x="16" y="49" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#CBD5E1">依赖已满足待派发</text>
+  </g>
+  <line x1="164" y1="152" x2="212" y2="152" stroke="#60A5FA" stroke-width="2" marker-end="url(#arrB)"/>
+  <text x="168" y="142" font-family="ui-monospace, monospace" font-size="9.5" fill="#93C5FD">worker-start</text>
+
+  <!-- Node 2: dispatched -->
+  <g transform="translate(216, 118)">
+    <rect width="154" height="68" rx="12" fill="#083344" stroke="#06B6D4" stroke-width="1.5"/>
+    <text x="16" y="28" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#22D3EE">dispatched</text>
+    <text x="16" y="49" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#CBD5E1">Worker 隔离执行中</text>
+  </g>
+
+  <!-- Branch UP: Decision Gate / Escalation -->
+  <path d="M293 118 V86 H444" stroke="#FBBF24" stroke-width="1.8" fill="none" marker-end="url(#arrA)"/>
+  <g transform="translate(448, 66)">
+    <rect width="232" height="44" rx="10" fill="#291D0B" stroke="#F59E0B" stroke-width="1.3"/>
+    <text x="14" y="20" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#FCD34D">blocked · ask / Gate / Approval</text>
+    <text x="14" y="36" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#FDE68A">gate-resolve 或 approve/deny 后恢复</text>
+  </g>
+  <path d="M448 98 H330 V116" stroke="#FBBF24" stroke-width="1.4" stroke-dasharray="4 3" fill="none" marker-end="url(#arrA)"/>
+
+  <!-- Main right arrow: worker_done -->
+  <line x1="370" y1="152" x2="462" y2="152" stroke="#34D399" stroke-width="2" marker-end="url(#arrG)"/>
+  <text x="380" y="142" font-family="ui-monospace, monospace" font-size="10" fill="#6EE7B7">worker_done</text>
+
+  <!-- Node 3: Settled -->
+  <g transform="translate(466, 118)">
+    <rect width="176" height="68" rx="12" fill="#064E3B" stroke="#10B981" stroke-width="1.5"/>
+    <text x="16" y="28" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#6EE7B7">Settled（已结算）</text>
+    <text x="16" y="49" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#D1FAE5">succeeded / failed 归档</text>
+  </g>
+
+  <!-- Branch RIGHT-TOP: Ended (Dormant / Reusable) -->
+  <path d="M642 138 H720" stroke="#60A5FA" stroke-width="1.8" marker-end="url(#arrB)"/>
+  <g transform="translate(724, 102)">
+    <rect width="200" height="68" rx="12" fill="#1E1B4B" stroke="#6366F1" stroke-width="1.4"/>
+    <text x="14" y="26" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#A5B4FC">Ended（会话休眠）</text>
+    <text x="14" y="45" font-family="ui-sans-serif, sans-serif" font-size="10.8" fill="#CBD5E1">记录持久化 · 可 send 续派</text>
+    <text x="14" y="60" font-family="ui-monospace, monospace" font-size="10" fill="#818CF8">--keep-open / worker-keep-open</text>
+  </g>
+
+  <!-- Branch RIGHT-BOTTOM: Destroyed -->
+  <path d="M642 168 H684 V232 H720" stroke="#34D399" stroke-width="1.8" fill="none" marker-end="url(#arrG)"/>
+  <g transform="translate(724, 198)">
+    <rect width="200" height="68" rx="12" fill="#0F172A" stroke="#34D399" stroke-width="1.4"/>
+    <text x="14" y="26" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#6EE7B7">Destroyed（已回收）</text>
+    <text x="14" y="45" font-family="ui-sans-serif, sans-serif" font-size="10.8" fill="#CBD5E1">确认进程退出 · 释放终端</text>
+    <text x="14" y="60" font-family="ui-monospace, monospace" font-size="10" fill="#34D399">worker-release / worker-stop</text>
+  </g>
+
+  <!-- Failure / Unknown recovery box -->
+  <path d="M293 186 V258 H366" stroke="#F87171" stroke-width="1.8" fill="none" marker-end="url(#arrR)"/>
+  <text x="184" y="230" font-family="ui-monospace, monospace" font-size="10" fill="#FCA5A5">process exit / lost</text>
+  <g transform="translate(370, 224)">
+    <rect width="286" height="68" rx="12" fill="#2B1215" stroke="#EF4444" stroke-width="1.4"/>
+    <text x="14" y="26" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#FCA5A5">异常与不确定态恢复（严禁盲删）</text>
+    <text x="14" y="45" font-family="ui-sans-serif, sans-serif" font-size="10.8" fill="#FECACA">先 worker-show 核验状态再决策</text>
+    <text x="14" y="60" font-family="ui-monospace, monospace" font-size="10" fill="#F87171">release_unknown · stop_unknown · --retry-of</text>
+  </g>
+
+  <!-- Bottom engineering rule bar -->
+  <rect x="36" y="320" width="888" height="52" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.2"/>
+  <text x="54" y="343" font-family="ui-sans-serif, 'PingFang SC', sans-serif" font-size="12" font-weight="700" fill="#38BDF8">关键工程约束：</text>
+  <text x="150" y="343" font-family="ui-sans-serif, 'PingFang SC', sans-serif" font-size="12" fill="#CBD5E1">① 仅 active dispatch 拥有 worker_done 结算权，上报必带 taskId + dispatchId 防旧重试误结算；</text>
+  <text x="54" y="362" font-family="ui-sans-serif, 'PingFang SC', sans-serif" font-size="12" fill="#CBD5E1">② 静默或超时≠进程退出，遇 release_unknown / stop_unknown 必须通过 worker-show 核查后再恢复，禁止粗暴 terminal close。</text>
+</svg>
