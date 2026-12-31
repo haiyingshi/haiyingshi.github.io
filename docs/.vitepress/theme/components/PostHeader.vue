@@ -98,15 +98,19 @@ onUnmounted(() => {
   left: 0;
   height: 3px;
   z-index: 60;
-  background: linear-gradient(90deg, #2563eb 0%, #06b6d4 100%);
+  background: linear-gradient(90deg, #2563eb 0%, #6366f1 50%, #06b6d4 100%);
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.45);
   transition: width 0.1s linear;
   pointer-events: none;
 }
 
 .post-detail-header {
-  margin-bottom: 1.5rem;
-  padding-bottom: 1.1rem;
-  border-bottom: 1px solid var(--vp-c-divider);
+  margin-bottom: 1.75rem;
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
+  border: 1px solid var(--hai-card-border);
+  background: var(--hai-card-bg);
+  box-shadow: var(--hai-card-inset), var(--hai-card-shadow);
 }
 
 .post-breadcrumb-row {
@@ -122,11 +126,11 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: 0.84rem;
+  font-weight: 600;
   color: var(--vp-c-text-2);
   text-decoration: none;
-  padding: 0.25rem 0.65rem;
+  padding: 0.28rem 0.72rem;
   border-radius: 999px;
   background: var(--vp-c-bg-soft);
   border: 1px solid var(--vp-c-divider);
@@ -151,7 +155,7 @@ onUnmounted(() => {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.85rem;
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   color: var(--vp-c-text-2);
 }
 
@@ -168,9 +172,9 @@ onUnmounted(() => {
 }
 
 .header-tag {
-  font-size: 0.78rem;
-  font-weight: 500;
-  padding: 0.18rem 0.62rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.18rem 0.64rem;
   border-radius: 999px;
   color: var(--vp-c-brand-1);
   background: var(--vp-c-brand-soft);

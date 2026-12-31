@@ -2,43 +2,57 @@
 import { computed } from 'vue'
 import { data as posts } from '../posts.data'
 
-const latestPosts = computed(() => posts.slice(0, 4))
+const spotlightPost = computed(() => posts[0] || null)
+const recentPosts = computed(() => posts.slice(1, 5))
 const totalPosts = computed(() => posts.length)
-const totalTags = computed(() => {
-  const set = new Set<string>()
-  for (const post of posts) {
-    for (const tag of post.tags) set.add(tag)
-  }
-  return set.size
-})
 </script>
 
 <template>
   <div class="home-showcase">
-    <!-- Metrics Strip -->
-    <section class="metrics-strip">
-      <div class="metric-item">
-        <span class="metric-value">{{ totalPosts }}</span>
-        <span class="metric-label">原创技术文章</span>
+    <!-- Three Bespoke Focus Pillar Cards -->
+    <section class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-icon blue">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6" />
+            <polyline points="8 6 2 12 8 18" />
+          </svg>
+        </div>
+        <h3 class="pillar-title">前端工程与可观测性</h3>
+        <p class="pillar-desc">
+          围绕 Vue 3、TypeScript 工程化、前端异常监控与运行时防护，沉淀可直接落地的架构设计与性能实践。
+        </p>
       </div>
-      <div class="metric-divider" />
-      <div class="metric-item">
-        <span class="metric-value">{{ totalTags }}</span>
-        <span class="metric-label">技术标签主题</span>
+
+      <div class="pillar-card">
+        <div class="pillar-icon indigo">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+          </svg>
+        </div>
+        <h3 class="pillar-title">AI Agent 与研发提效</h3>
+        <p class="pillar-desc">
+          深入探索 Coding Agent、SSE 流式交互状态机与 Hermes Agent 工作流，把 AI 真正嵌入开发与发布链路。
+        </p>
       </div>
-      <div class="metric-divider" />
-      <div class="metric-item">
-        <span class="metric-value">08:30</span>
-        <span class="metric-label">每日 AI 专栏巡检</span>
-      </div>
-      <div class="metric-divider" />
-      <div class="metric-item">
-        <span class="metric-value">2×</span>
-        <span class="metric-label">Pages + 腾讯云双通道</span>
+
+      <div class="pillar-card">
+        <div class="pillar-icon cyan">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="7" rx="2" />
+            <rect x="2" y="14" width="20" height="7" rx="2" />
+            <line x1="6" y1="6.5" x2="6.01" y2="6.5" />
+            <line x1="6" y1="17.5" x2="6.01" y2="17.5" />
+          </svg>
+        </div>
+        <h3 class="pillar-title">轻量个人基础设施</h3>
+        <p class="pillar-desc">
+          GitHub + VitePress + 腾讯云轻量服务器，用极简配置打通自动构建、RSS 同步、容器托管与服务监控闭环。
+        </p>
       </div>
     </section>
 
-    <!-- Latest Posts Bento -->
+    <!-- Editorial Latest Writing -->
     <section class="showcase-block">
       <div class="section-head">
         <div>
@@ -46,33 +60,57 @@ const totalTags = computed(() => {
           <h2 class="section-title">最新技术文章</h2>
         </div>
         <a href="/posts/" class="section-more">
-          <span>查看全部文章</span>
+          <span>浏览全部 {{ totalPosts }} 篇文章</span>
           <span class="arrow">→</span>
         </a>
       </div>
 
-      <div class="latest-grid">
+      <!-- Spotlight Card -->
+      <a v-if="spotlightPost" :href="spotlightPost.url" class="spotlight-card">
+        <div class="spotlight-accent" aria-hidden="true" />
+        <div class="spotlight-body">
+          <div class="spotlight-top">
+            <div class="meta-line">
+              <span class="badge-new">最新精选</span>
+              <span>{{ spotlightPost.date }}</span>
+              <span class="dot">·</span>
+              <span>约 {{ spotlightPost.readingTime }} 分钟阅读</span>
+              <span v-if="spotlightPost.wordCount" class="dot">·</span>
+              <span v-if="spotlightPost.wordCount">{{ spotlightPost.wordCount }} 字</span>
+            </div>
+            <span class="read-cue">阅读全文 →</span>
+          </div>
+
+          <h3 class="spotlight-title">{{ spotlightPost.title }}</h3>
+          <p v-if="spotlightPost.description" class="spotlight-desc">{{ spotlightPost.description }}</p>
+
+          <div v-if="spotlightPost.tags.length" class="tag-row">
+            <span v-for="tag in spotlightPost.tags" :key="tag" class="tag-pill">
+              # {{ tag }}
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Recent 2-column Grid -->
+      <div v-if="recentPosts.length" class="recent-grid">
         <a
-          v-for="(post, idx) in latestPosts"
+          v-for="post in recentPosts"
           :key="post.url"
           :href="post.url"
-          class="latest-card"
-          :class="{ featured: idx === 0 }"
+          class="recent-card"
         >
-          <div class="latest-top">
-            <div class="latest-meta">
-              <span v-if="idx === 0" class="badge-new">NEW</span>
+          <div class="recent-top">
+            <div class="meta-line">
               <span>{{ post.date }}</span>
               <span class="dot">·</span>
               <span>约 {{ post.readingTime }} 分钟</span>
             </div>
             <span class="card-arrow">↗</span>
           </div>
-
-          <h3 class="latest-title">{{ post.title }}</h3>
-          <p v-if="post.description" class="latest-desc">{{ post.description }}</p>
-
-          <div v-if="post.tags.length" class="latest-tags">
+          <h3 class="recent-title">{{ post.title }}</h3>
+          <p v-if="post.description" class="recent-desc">{{ post.description }}</p>
+          <div v-if="post.tags.length" class="tag-row">
             <span v-for="tag in post.tags.slice(0, 3)" :key="tag" class="tag-pill">
               # {{ tag }}
             </span>
@@ -85,10 +123,10 @@ const totalTags = computed(() => {
     <section class="showcase-block">
       <div class="arch-banner">
         <div class="arch-copy">
-          <span class="section-eyebrow">PERSONAL STACK</span>
-          <h2 class="arch-title">用极简自动化，串联代码、写作与基础设施</h2>
+          <span class="section-eyebrow">PERSONAL ARCHITECTURE</span>
+          <h2 class="arch-title">让写作、开源与个人服务自然形成闭环</h2>
           <p class="arch-desc">
-            本地 VitePress 撰写并校验 → GitHub Actions 自动构建发布与 RSS 同步 → GitHub 主页自动刷新，同时预留腾讯云 4C4G + Hermes Agent 运维扩展能力。
+            本地用 VitePress 专注输出与验证，推送后由 GitHub Actions 自动发布至 GitHub Pages 并同步更新个人主页，同时保留腾讯云轻量服务器与 Hermes Agent 扩展能力。
           </p>
           <div class="arch-actions">
             <a href="/projects/" class="arch-btn primary">浏览项目体系 →</a>
@@ -101,21 +139,21 @@ const totalTags = computed(() => {
             <div class="node-step">01</div>
             <div>
               <div class="node-name">Write &amp; Build</div>
-              <div class="node-sub">VitePress · Markdown · RSS</div>
+              <div class="node-sub">VitePress · Markdown · RSS / Sitemap</div>
             </div>
           </div>
           <div class="arch-node">
             <div class="node-step">02</div>
             <div>
               <div class="node-name">CI/CD &amp; Profile Sync</div>
-              <div class="node-sub">GitHub Pages · Auto README</div>
+              <div class="node-sub">GitHub Pages · Auto Profile Showcase</div>
             </div>
           </div>
           <div class="arch-node">
             <div class="node-step">03</div>
             <div>
-              <div class="node-name">Cloud &amp; Hermes Ops</div>
-              <div class="node-sub">Tencent 4C4G · Docker · Caddy</div>
+              <div class="node-name">Cloud &amp; Agent Ops</div>
+              <div class="node-sub">Tencent 4C4G · Docker · Caddy · Hermes</div>
             </div>
           </div>
         </div>
@@ -126,80 +164,109 @@ const totalTags = computed(() => {
 
 <style scoped>
 .home-showcase {
+  position: relative;
+  z-index: 1;
   max-width: 1152px;
   margin: 0 auto;
-  padding: 1.25rem 24px 5rem;
+  padding: 1rem 24px 5.5rem;
 }
 
 @media (min-width: 640px) {
   .home-showcase {
-    padding: 1.5rem 48px 5.5rem;
+    padding: 1.5rem 48px 6rem;
   }
 }
 
 @media (min-width: 960px) {
   .home-showcase {
-    padding: 2rem 64px 6rem;
+    padding: 1.75rem 64px 6.5rem;
   }
 }
 
-.metrics-strip {
+/* Focus Pillar Cards */
+.pillars-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  padding: 1.35rem 1.75rem;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 820px) {
+  .pillars-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.pillar-card {
+  position: relative;
+  padding: 1.65rem;
   border-radius: 20px;
   border: 1px solid var(--hai-card-border);
   background: var(--hai-card-bg);
-  box-shadow: var(--hai-card-shadow);
-  margin-bottom: 3.5rem;
+  box-shadow: var(--hai-card-inset), var(--hai-card-shadow);
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s var(--hai-ease), border-color 0.25s ease, box-shadow 0.3s var(--hai-ease);
 }
 
-@media (min-width: 768px) {
-  .metrics-strip {
-    grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
-    align-items: center;
-  }
+.pillar-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--hai-card-border-hover);
+  box-shadow: var(--hai-card-inset), var(--hai-card-hover-shadow);
 }
 
-.metric-divider {
-  display: none;
+.pillar-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.1rem;
 }
 
-@media (min-width: 768px) {
-  .metric-divider {
-    display: block;
-    width: 1px;
-    height: 36px;
-    background: var(--vp-c-divider);
-  }
+.pillar-icon.blue {
+  background: rgba(37, 99, 235, 0.11);
+  color: #2563eb;
+}
+.dark .pillar-icon.blue {
+  background: rgba(59, 130, 246, 0.18);
+  color: #60a5fa;
 }
 
-.metric-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.2rem;
+.pillar-icon.indigo {
+  background: rgba(99, 102, 241, 0.11);
+  color: #4f46e5;
+}
+.dark .pillar-icon.indigo {
+  background: rgba(129, 140, 248, 0.18);
+  color: #a5b4fc;
 }
 
-.metric-value {
-  font-size: 1.65rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  background: linear-gradient(125deg, var(--vp-c-brand-1), #06b6d4);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.pillar-icon.cyan {
+  background: rgba(6, 182, 212, 0.12);
+  color: #0891b2;
+}
+.dark .pillar-icon.cyan {
+  background: rgba(34, 211, 238, 0.16);
+  color: #22d3ee;
 }
 
-.metric-label {
-  font-size: 0.84rem;
+.pillar-title {
+  margin: 0 0 0.55rem;
+  font-size: 1.06rem;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  color: var(--vp-c-text-1);
+}
+
+.pillar-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.72;
   color: var(--vp-c-text-2);
 }
 
+/* Section Headers */
 .showcase-block {
-  margin-top: 3.5rem;
+  margin-top: 4.25rem;
 }
 
 .section-head {
@@ -208,80 +275,160 @@ const totalTags = computed(() => {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.6rem;
 }
 
 .section-eyebrow {
   display: inline-block;
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   color: var(--vp-c-brand-1);
   margin-bottom: 0.35rem;
 }
 
 .section-title {
   margin: 0;
-  font-size: 1.6rem;
+  font-size: clamp(1.45rem, 2.5vw, 1.75rem);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--vp-c-text-1);
 }
 
 .section-more {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.9rem;
+  gap: 0.38rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--vp-c-brand-1);
   text-decoration: none;
-  padding: 0.4rem 0.85rem;
+  padding: 0.45rem 0.95rem;
   border-radius: 999px;
   background: var(--vp-c-brand-soft);
-  transition: all 0.2s ease;
+  border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 20%, transparent);
+  transition: transform 0.2s var(--hai-ease), background-color 0.2s ease;
 }
 
 .section-more:hover {
-  transform: translateX(2px);
+  transform: translateX(3px);
 }
 
-.latest-grid {
+/* Spotlight Card */
+.spotlight-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 26%, var(--hai-card-border));
+  background:
+    radial-gradient(circle at 92% 10%, color-mix(in srgb, var(--vp-c-brand-1) 14%, transparent), transparent 52%),
+    var(--hai-card-bg);
+  box-shadow: var(--hai-card-inset), var(--hai-card-shadow);
+  text-decoration: none !important;
+  margin-bottom: 1.3rem;
+  transition: transform 0.3s var(--hai-ease), border-color 0.25s ease, box-shadow 0.3s var(--hai-ease);
+}
+
+.spotlight-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--vp-c-brand-1);
+  box-shadow: var(--hai-card-inset), var(--hai-card-hover-shadow);
+}
+
+.spotlight-accent {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, #2563eb 0%, #6366f1 50%, #06b6d4 100%);
+}
+
+.spotlight-body {
+  padding: 1.85rem 2rem;
+}
+
+.spotlight-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.meta-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.83rem;
+  color: var(--vp-c-text-2);
+}
+
+.badge-new {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.16rem 0.62rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2563eb, #06b6d4);
+  color: #fff;
+}
+
+.read-cue {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+}
+
+.spotlight-title {
+  margin: 0 0 0.7rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+  color: var(--vp-c-text-1);
+}
+
+.spotlight-desc {
+  margin: 0 0 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--vp-c-text-2);
+  max-width: 780px;
+}
+
+/* Recent Grid */
+.recent-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.15rem;
+  gap: 1.25rem;
 }
 
 @media (min-width: 768px) {
-  .latest-grid {
+  .recent-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.latest-card {
-  position: relative;
+.recent-card {
   display: flex;
   flex-direction: column;
-  padding: 1.5rem 1.6rem;
-  border-radius: 18px;
+  padding: 1.55rem 1.7rem;
+  border-radius: 20px;
   border: 1px solid var(--hai-card-border);
   background: var(--hai-card-bg);
-  box-shadow: var(--hai-card-shadow);
+  box-shadow: var(--hai-card-inset), var(--hai-card-shadow);
   text-decoration: none !important;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.3s var(--hai-ease), border-color 0.25s ease, box-shadow 0.3s var(--hai-ease);
 }
 
-.latest-card.featured {
-  border-color: color-mix(in srgb, var(--vp-c-brand-1) 35%, var(--hai-card-border));
-}
-
-.latest-card:hover {
+.recent-card:hover {
   transform: translateY(-4px);
-  border-color: var(--vp-c-brand-1);
-  box-shadow: var(--hai-card-hover-shadow);
+  border-color: var(--hai-card-border-hover);
+  box-shadow: var(--hai-card-inset), var(--hai-card-hover-shadow);
 }
 
-.latest-top {
+.recent-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -289,65 +436,47 @@ const totalTags = computed(() => {
   margin-bottom: 0.75rem;
 }
 
-.latest-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.82rem;
-  color: var(--vp-c-text-2);
-}
-
-.badge-new {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  padding: 0.1rem 0.48rem;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #2563eb, #06b6d4);
-  color: #fff;
-}
-
 .dot {
-  opacity: 0.5;
+  opacity: 0.45;
 }
 
 .card-arrow {
-  font-size: 1rem;
   color: var(--vp-c-text-3);
-  transition: transform 0.2s ease, color 0.2s ease;
+  transition: transform 0.25s var(--hai-ease), color 0.2s ease;
 }
 
-.latest-card:hover .card-arrow {
+.recent-card:hover .card-arrow {
   color: var(--vp-c-brand-1);
-  transform: translate(2px, -2px);
+  transform: translate(3px, -3px);
 }
 
-.latest-title {
+.recent-title {
   margin: 0 0 0.55rem;
-  font-size: 1.12rem;
-  font-weight: 700;
-  line-height: 1.45;
+  font-size: 1.1rem;
+  font-weight: 750;
+  line-height: 1.46;
+  letter-spacing: -0.015em;
   color: var(--vp-c-text-1);
 }
 
-.latest-desc {
-  margin: 0 0 1.1rem;
+.recent-desc {
+  margin: 0 0 1.2rem;
   font-size: 0.9rem;
-  line-height: 1.68;
+  line-height: 1.7;
   color: var(--vp-c-text-2);
   flex: 1;
 }
 
-.latest-tags {
+.tag-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.42rem;
 }
 
 .tag-pill {
   font-size: 0.76rem;
   font-weight: 500;
-  padding: 0.16rem 0.58rem;
+  padding: 0.18rem 0.62rem;
   border-radius: 999px;
   background: var(--vp-c-brand-soft);
   color: var(--vp-c-brand-1);
@@ -358,36 +487,36 @@ const totalTags = computed(() => {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
-  padding: 2rem;
-  border-radius: 22px;
+  padding: 2.1rem;
+  border-radius: 24px;
   border: 1px solid var(--hai-card-border);
   background:
-    radial-gradient(circle at top right, color-mix(in srgb, var(--vp-c-brand-1) 12%, transparent), transparent 55%),
+    radial-gradient(circle at top right, color-mix(in srgb, var(--vp-c-brand-1) 13%, transparent), transparent 55%),
     var(--hai-card-bg);
-  box-shadow: var(--hai-card-shadow);
+  box-shadow: var(--hai-card-inset), var(--hai-card-shadow);
 }
 
-@media (min-width: 860px) {
+@media (min-width: 880px) {
   .arch-banner {
     grid-template-columns: 1.25fr 1fr;
     align-items: center;
-    padding: 2.4rem 2.5rem;
+    padding: 2.5rem 2.75rem;
   }
 }
 
 .arch-title {
   margin: 0 0 0.75rem;
-  font-size: 1.45rem;
+  font-size: clamp(1.35rem, 2.3vw, 1.6rem);
   font-weight: 800;
-  line-height: 1.35;
-  letter-spacing: -0.02em;
+  line-height: 1.32;
+  letter-spacing: -0.025em;
   color: var(--vp-c-text-1);
 }
 
 .arch-desc {
-  margin: 0 0 1.35rem;
+  margin: 0 0 1.45rem;
   font-size: 0.93rem;
-  line-height: 1.75;
+  line-height: 1.78;
   color: var(--vp-c-text-2);
 }
 
@@ -400,32 +529,33 @@ const totalTags = computed(() => {
 .arch-btn {
   display: inline-flex;
   align-items: center;
-  padding: 0.52rem 1.05rem;
+  padding: 0.54rem 1.15rem;
   border-radius: 999px;
   font-size: 0.86rem;
   font-weight: 600;
   text-decoration: none;
   border: 1px solid var(--hai-card-border);
-  background: var(--vp-c-bg);
+  background: var(--hai-card-solid);
   color: var(--vp-c-text-1);
-  transition: all 0.2s ease;
+  transition: transform 0.25s var(--hai-ease), border-color 0.2s ease, box-shadow 0.25s ease, color 0.2s ease;
 }
 
 .arch-btn:hover {
   border-color: var(--vp-c-brand-1);
   color: var(--vp-c-brand-1);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .arch-btn.primary {
-  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 52%, #06b6d4 100%);
   border-color: transparent;
   color: #fff;
+  box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.36);
 }
 
 .arch-btn.primary:hover {
   color: #fff;
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.26);
+  box-shadow: 0 12px 26px -6px rgba(37, 99, 235, 0.48);
 }
 
 .arch-nodes {
@@ -437,18 +567,24 @@ const totalTags = computed(() => {
 .arch-node {
   display: flex;
   align-items: center;
-  gap: 0.95rem;
-  padding: 0.95rem 1.15rem;
-  border-radius: 14px;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
   border: 1px solid var(--hai-card-border);
-  background: var(--vp-c-bg);
+  background: var(--hai-card-solid);
+  transition: transform 0.25s var(--hai-ease), border-color 0.2s ease;
+}
+
+.arch-node:hover {
+  transform: translateX(4px);
+  border-color: var(--hai-card-border-hover);
 }
 
 .node-step {
   flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
   display: grid;
   place-items: center;
   font-size: 0.8rem;
@@ -466,6 +602,6 @@ const totalTags = computed(() => {
 .node-sub {
   font-size: 0.8rem;
   color: var(--vp-c-text-2);
-  margin-top: 0.1rem;
+  margin-top: 0.12rem;
 }
 </style>
