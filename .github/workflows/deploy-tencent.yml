@@ -1,0 +1,63 @@
+name: Deploy VitePress to Tencent Cloud
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Tencent Cloud Secrets
+        id: check
+        env:
+          TENCENT_HOST: ${{ secrets.TENCENT_HOST }}
+          TENCENT_USER: ${{ secrets.TENCENT_USER }}
+          TENCENT_SSH_KEY: ${{ secrets.TENCENT_SSH_KEY }}
+        run: |
+          if [ -n "$TENCENT_HOST" ] && [ -n "$TENCENT_USER" ] && [ -n "$TENCENT_SSH_KEY" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "未配置 TENCENT_HOST / TENCENT_USER / TENCENT_SSH_KEY，跳过腾讯云同步。"
+          fi
+
+      - name: Checkout
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.check.outputs.ready == 'true'
+        run: npm ci
+
+      - name: Build with VitePress
+        if: steps.check.outputs.ready == 'true'
+        env:
+          SITE_URL: ${{ vars.TENCENT_SITE_URL || 'https://haiyingshi.github.io' }}
+        run: npm run docs:build
+
+      - name: Sync dist to Tencent Cloud via rsync
+        if: steps.check.outputs.ready == 'true'
+        env:
+          TENCENT_HOST: ${{ secrets.TENCENT_HOST }}
+          TENCENT_USER: ${{ secrets.TENCENT_USER }}
+          TENCENT_PORT: ${{ secrets.TENCENT_PORT || '22' }}
+          TENCENT_TARGET_DIR: ${{ vars.TENCENT_TARGET_DIR || '/srv/blog/dist' }}
+          TENCENT_SSH_KEY: ${{ secrets.TENCENT_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$TENCENT_SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -p "$TENCENT_PORT" -H "$TENCENT_HOST" >> ~/.ssh/known_hosts
+          ssh -i ~/.ssh/id_deploy -p "$TENCENT_PORT" "$TENCENT_USER@$TENCENT_HOST" "mkdir -p $TENCENT_TARGET_DIR"
+          rsync -avz --delete -e "ssh -i ~/.ssh/id_deploy -p $TENCENT_PORT" docs/.vitepress/dist/ "$TENCENT_USER@$TENCENT_HOST:$TENCENT_TARGET_DIR/"

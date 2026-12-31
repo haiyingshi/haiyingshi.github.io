@@ -1,0 +1,127 @@
+import path from 'node:path'
+import { writeFileSync } from 'node:fs'
+import { Feed } from 'feed'
+import { createContentLoader, defineConfig, type SiteConfig } from 'vitepress'
+
+const SITE_URL = process.env.SITE_URL || 'https://haiyingshi.github.io'
+const SITE_TITLE = "Haiyingshi's Blog"
+const SITE_DESCRIPTION = '前端工程、AI 工具实践与个人基础设施运维笔记'
+
+export default defineConfig({
+  lang: 'zh-CN',
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  cleanUrls: true,
+  lastUpdated: true,
+
+  head: [
+    ['link', { rel: 'alternate', type: 'application/rss+xml', title: SITE_TITLE, href: `${SITE_URL}/rss.xml` }],
+    ['meta', { name: 'theme-color', content: '#3b82f6' }]
+  ],
+
+  sitemap: {
+    hostname: SITE_URL
+  },
+
+  themeConfig: {
+    siteTitle: 'Haiyingshi',
+    nav: [
+      { text: '首页', link: '/' },
+      { text: '文章', link: '/posts/' },
+      { text: '项目', link: '/projects/' },
+      { text: '关于', link: '/about/' }
+    ],
+
+    sidebar: {
+      '/posts/': [
+        {
+          text: '文章目录',
+          items: [
+            { text: '全部文章', link: '/posts/' },
+            { text: '用 VitePress + GitHub Actions + 腾讯云搭建个人技术体系', link: '/posts/2026-12-31-blog-architecture' },
+            { text: '把 4核4G 腾讯云 Hermes Agent 改造成个人 AI 运维中枢', link: '/posts/2026-12-31-hermes-agent-ops' }
+          ]
+        }
+      ]
+    },
+
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/haiyingshi' }
+    ],
+
+    search: {
+      provider: 'local',
+      options: {
+        translations: {
+          button: { buttonText: '搜索文章', buttonAriaLabel: '搜索文章' },
+          modal: {
+            noResultsText: '没有找到相关内容',
+            resetButtonTitle: '清除查询',
+            footer: { selectText: '选择', navigateText: '切换', closeText: '关闭' }
+          }
+        }
+      }
+    },
+
+    outline: {
+      level: [2, 3],
+      label: '本页目录'
+    },
+
+    docFooter: {
+      prev: '上一篇',
+      next: '下一篇'
+    },
+
+    lastUpdated: {
+      text: '最后更新于'
+    },
+
+    returnToTopLabel: '回到顶部',
+    sidebarMenuLabel: '菜单',
+    darkModeSwitchLabel: '主题切换',
+
+    footer: {
+      message: '基于 VitePress 构建 · 支持 <a href="/rss.xml">RSS 订阅</a>',
+      copyright: 'Copyright © 2026-present Haiyingshi'
+    }
+  },
+
+  async buildEnd(config: SiteConfig) {
+    const feed = new Feed({
+      title: SITE_TITLE,
+      description: SITE_DESCRIPTION,
+      id: SITE_URL,
+      link: SITE_URL,
+      language: 'zh-CN',
+      copyright: 'Copyright © 2026-present Haiyingshi'
+    })
+
+    const posts = await createContentLoader('posts/*.md', {
+      excerpt: true,
+      render: true
+    }).load()
+
+    const filtered = posts
+      .filter((post) => post.url !== '/posts/' && post.frontmatter?.draft !== true)
+      .sort((a, b) => {
+        const dateA = +new Date(a.frontmatter?.date || 0)
+        const dateB = +new Date(b.frontmatter?.date || 0)
+        return dateB - dateA
+      })
+
+    for (const { url, frontmatter, excerpt, html } of filtered) {
+      feed.addItem({
+        title: frontmatter.title || '未命名文章',
+        id: `${SITE_URL}${url}`,
+        link: `${SITE_URL}${url}`,
+        description: frontmatter.description || excerpt || '',
+        content: html,
+        author: [{ name: 'Haiyingshi', link: 'https://github.com/haiyingshi' }],
+        date: new Date(frontmatter.date || Date.now())
+      })
+    }
+
+    writeFileSync(path.join(config.outDir, 'rss.xml'), feed.rss2(), 'utf-8')
+  }
+})

@@ -1,0 +1,16 @@
+{
+  "name": "haiyingshi-blog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Haiyingshi 的个人技术博客（VitePress + GitHub Pages + 腾讯云自动部署）",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "feed": "^4.2.2",
+    "vitepress": "^1.6.3"
+  }
+}
