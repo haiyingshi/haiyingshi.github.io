@@ -1,5 +1,5 @@
 ---
-title: Cherry Studio 深度工程实践：多模型路由、本地 RAG 知识库调优与 MCP 工作台搭建
+title: Cherry Studio 多模型与 MCP 工作台实战
 date: 2026-12-31 15:45:00
 tags:
   - AI
@@ -10,7 +10,7 @@ tags:
 description: 系统拆解如何把 Cherry Studio 打造成主力桌面 AI 工程工作台：涵盖云端与本地 Ollama 多模型分级路由、基于 bge-m3 的私有 RAG 知识库切片与重排调优、MCP 工具集成、数据备份同步以及高频排障指南。
 ---
 
-# Cherry Studio 深度工程实践：多模型路由、本地 RAG 知识库调优与 MCP 工作台搭建
+# Cherry Studio 多模型与 MCP 工作台实战
 
 当你同时使用 DeepSeek、Claude、OpenAI 以及本地 Ollama 模型时，在浏览器里来回切标签页会迅速带来三个工程痛点：**对话记录散落在各家网页无法检索、私有文档与代码无法安全联动、同一套助手规则每换一个平台就得重新配置一遍**。
 

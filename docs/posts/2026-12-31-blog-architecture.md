@@ -1,5 +1,5 @@
 ---
-title: 用 VitePress + GitHub Actions + 腾讯云搭建个人技术体系
+title: VitePress 个人技术体系搭建复盘
 date: 2026-12-31 10:20:00
 tags:
   - 博客
@@ -8,7 +8,7 @@ tags:
 description: 一套兼顾零门槛上线与国内高速访问的个人博客和 GitHub 自动化维护方案。
 ---
 
-# 用 VitePress + GitHub Actions + 腾讯云搭建个人技术体系
+# VitePress 个人技术体系搭建复盘
 
 维护个人技术博客最容易半途而废的原因往往不是没东西写，而是**发布链路太繁琐**。这篇文章记录我目前的极简闭环方案：本地写 Markdown，`git push` 后自动发布并同步到 GitHub 个人主页。
 

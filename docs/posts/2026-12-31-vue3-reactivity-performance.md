@@ -1,5 +1,5 @@
 ---
-title: Vue 3 响应式性能优化清单：从 shallowRef 到 computed 缓存的实战边界
+title: Vue 3 响应式性能优化实战清单
 date: 2026-12-31 11:28:00
 tags:
   - Vue 3
@@ -8,7 +8,7 @@ tags:
 description: 梳理 Vue 3 项目中最容易触发无效重渲染的响应式陷阱，给出 shallowRef、markRaw、computed 与 v-memo 的落地判断标准。
 ---
 
-# Vue 3 响应式性能优化清单：从 shallowRef 到 computed 缓存的实战边界
+# Vue 3 响应式性能优化实战清单
 
 在 Vue 3 项目中，Proxy 带来了极佳的开发体验，但在大表格、图表实例、高频推送流或复杂工作台页面里，「一切皆 `ref` / `reactive`」往往会悄悄拖慢帧率。多数卡顿并不是 Vue 本身慢，而是**响应式代理范围过大**或**依赖收集粒度过粗**。
 

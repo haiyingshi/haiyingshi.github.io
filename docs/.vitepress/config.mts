@@ -40,16 +40,16 @@ export default defineConfig({
           text: '文章目录',
           items: [
             { text: '全部文章', link: '/posts/' },
-            { text: 'Cherry Studio 深度工程实践：多模型路由、本地 RAG 知识库调优与 MCP 工作台搭建', link: '/posts/2026-12-31-cherry-studio-workstation-guide' },
-            { text: 'Prompt Optimizer 工程化实战：变量模板设计、多模型竞技场评测与 MCP / Docker 自托管', link: '/posts/2026-12-31-prompt-optimizer-engineering-guide' },
-            { text: '沉浸式翻译工程化配置实战：自定义模型接入、专业术语 Prompt 与 PDF 双语工作流', link: '/posts/2026-12-31-immersive-translate-engineering-guide' },
-            { text: 'Orca 多 Agent 并发编排架构实战：基于 Git Worktree 隔离、DAG 调度与浏览器闭环验收的工程实践', link: '/posts/2026-12-31-orca-multi-agent-engineering-practice' },
-            { text: 'AI 编程从零到一实战指南：配置 Codex、DeepSeek、Skills 与本地模型', link: '/posts/2026-12-31-ai-coding-agent-dev-workflow-practice' },
-            { text: 'AI 前端应用提效实战：把需求拆解、组件生成、联调与 Review 串成闭环', link: '/posts/2026-12-31-ai-frontend-efficiency' },
-            { text: 'AI 应用前端实战：从 SSE 流式渲染到 Tool Calling 状态机的工程拆解', link: '/posts/2026-12-31-ai-streaming-tool-calling-ui' },
-            { text: 'Vue 3 响应式性能优化清单：从 shallowRef 到 computed 缓存的实战边界', link: '/posts/2026-12-31-vue3-reactivity-performance' },
-            { text: '把 4核4G 腾讯云 Hermes Agent 改造成个人 AI 运维中枢', link: '/posts/2026-12-31-hermes-agent-ops' },
-            { text: '用 VitePress + GitHub Actions + 腾讯云搭建个人技术体系', link: '/posts/2026-12-31-blog-architecture' }
+            { text: 'Cherry Studio 多模型与 MCP 工作台实战', link: '/posts/2026-12-31-cherry-studio-workstation-guide' },
+            { text: 'PromptCraft：手写提示词优化与 A/B 评测台', link: '/posts/2026-12-31-prompt-optimizer-engineering-guide' },
+            { text: '沉浸式翻译：自定义模型与双语工作流', link: '/posts/2026-12-31-immersive-translate-engineering-guide' },
+            { text: 'Orca 多 Agent 并发编排实战', link: '/posts/2026-12-31-orca-multi-agent-engineering-practice' },
+            { text: 'AI 编程环境搭建与工作流实战', link: '/posts/2026-12-31-ai-coding-agent-dev-workflow-practice' },
+            { text: 'AI 驱动前端研发提效闭环', link: '/posts/2026-12-31-ai-frontend-efficiency' },
+            { text: 'AI 前端实战：SSE 流式与 Tool Calling', link: '/posts/2026-12-31-ai-streaming-tool-calling-ui' },
+            { text: 'Vue 3 响应式性能优化实战清单', link: '/posts/2026-12-31-vue3-reactivity-performance' },
+            { text: '4核4G 云服务器部署 Hermes 运维中枢', link: '/posts/2026-12-31-hermes-agent-ops' },
+            { text: 'VitePress 个人技术体系搭建复盘', link: '/posts/2026-12-31-blog-architecture' }
           ]
         }
       ]

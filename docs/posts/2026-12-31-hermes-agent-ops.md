@@ -1,5 +1,5 @@
 ---
-title: 把 4核4G 腾讯云 Hermes Agent 改造成个人 AI 运维中枢
+title: 4核4G 云服务器部署 Hermes 运维中枢
 date: 2026-12-31 10:25:00
 tags:
   - Hermes Agent
@@ -8,7 +8,7 @@ tags:
 description: 合理分配 4C4G / 40GB 轻量服务器资源，用 Hermes Agent 串联博客写作、GitHub 巡检与轻量运维监控。
 ---
 
-# 把 4核4G 腾讯云 Hermes Agent 改造成个人 AI 运维中枢
+# 4核4G 云服务器部署 Hermes 运维中枢
 
 一台 4 核 4GB 内存、40GB 系统盘的腾讯云轻量应用服务器，如果只拿来挂静态页面有点浪费；但如果预装了 **Hermes Agent**，就可以把它改造成 7×24 小时在线的个人技术助理。
 

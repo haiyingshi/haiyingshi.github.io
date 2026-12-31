@@ -1,5 +1,5 @@
 ---
-title: AI 应用前端实战：从 SSE 流式渲染到 Tool Calling 状态机的工程拆解
+title: AI 前端实战：SSE 流式与 Tool Calling
 date: 2026-12-31 12:44:00
 tags:
   - AI
@@ -9,7 +9,7 @@ tags:
 description: 拆解构建 AI 对话工作台时最核心的工程问题：健壮的 SSE 分包解析、Tool Calling 多阶段事件建模、打断控制与高帧率流式渲染避坑。
 ---
 
-# AI 应用前端实战：从 SSE 流式渲染到 Tool Calling 状态机的工程拆解
+# AI 前端实战：SSE 流式与 Tool Calling
 
 在做一个真正可用的 AI 工作台或 Agent 前端时，最容易低估的往往不是接大模型 API，而是**把流式输出和工具调用过程渲染得稳定、可控、不卡顿**。
 

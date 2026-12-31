@@ -1,5 +1,5 @@
 ---
-title: AI 编程从零到一实战指南：配置 Codex、DeepSeek、Skills 与本地模型
+title: AI 编程环境搭建与工作流实战
 date: 2026-12-31 14:40:00
 tags:
   - AI
@@ -10,7 +10,7 @@ tags:
 description: 手把手 AI 编程实践教程：讲透大模型、Codex、DeepSeek、Skills、MCP 与本地推理，附完整安装命令、配置文件模板、可直接运行的 Node.js 示例与常见问题排查。
 ---
 
-# AI 编程从零到一实战指南：配置 Codex、DeepSeek、Skills 与本地模型
+# AI 编程环境搭建与工作流实战
 
 很多刚开始尝试 AI 编程的开发者都有同一种困惑：网上的文章动不动就甩出一堆英文词——`Codex`、`DeepSeek`、`Agent`、`Skills`、`MCP`、`Ollama`、`RAG`……看完一头雾水，合上网页还是不知道**第一步该装什么、命令敲在哪里、配置文件怎么写**。
 

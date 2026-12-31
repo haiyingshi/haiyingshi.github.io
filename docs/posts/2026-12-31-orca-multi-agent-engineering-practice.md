@@ -1,5 +1,5 @@
 ---
-title: Orca 多 Agent 并发编排架构实战：基于 Git Worktree 隔离、DAG 调度与浏览器闭环验收的工程实践
+title: Orca 多 Agent 并发编排实战
 date: 2026-12-31 15:00:00
 tags:
   - AI Agent
@@ -10,7 +10,7 @@ tags:
 description: 从单 Agent 上下文瓶颈切入，深入拆解基于 Orca 的多 Agent 并发工程体系：涵盖 Git Worktree 物理隔离、Run/Task/Dispatch/Gate 五大编排原语、三态资源回收协议、TypeScript CLI 封装、内置浏览器闭环验收与跨机联邦调度实战。
 ---
 
-# Orca 多 Agent 并发编排架构实战：基于 Git Worktree 隔离、DAG 调度与浏览器闭环验收的工程实践
+# Orca 多 Agent 并发编排实战
 
 当 Coding Agent 从「写单个函数」进入「跨前后端模块重构、联动测试与安全审计」阶段后，**单会话单 Agent 模式**很快会撞上三堵工程硬墙：
 

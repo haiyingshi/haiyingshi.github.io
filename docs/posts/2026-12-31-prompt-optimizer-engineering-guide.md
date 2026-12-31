@@ -1,5 +1,5 @@
 ---
-title: 手写轻量级提示词优化与 A/B 评测工作台（PromptCraft）：SSE 流式解析、LCS Diff 与并发控制实战
+title: PromptCraft：手写提示词优化与 A/B 评测台
 date: 2026-12-31 15:42:00
 tags:
   - AI
@@ -10,7 +10,7 @@ tags:
 description: 从零实现一套纯前端提示词工程工作台 PromptCraft：涵盖零依赖 OpenAI SSE 流式分包解析、LCS 行级 Diff 引擎、动态变量模板、控制变量法并发 A/B 评测，以及 Vitest 单测与 GitHub Pages / Docker 双部署方案。
 ---
 
-# 手写轻量级提示词优化与 A/B 评测工作台（PromptCraft）：SSE 流式解析、LCS Diff 与并发控制实战
+# PromptCraft：手写提示词优化与 A/B 评测台
 
 在日常研发中，写提示词最容易陷入低效循环：在聊天窗口里东改一句西改一句，既看不清和上一版到底改了哪几行，也没办法在同一测试样例下横向验证「优化后到底有没有比原版更稳」。
 
